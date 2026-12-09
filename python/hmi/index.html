@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Actuator assembly and test cell - HMI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* High-performance HMI style (ISA-101): grey process, colour only for state and abnormal. */
+:root{--bg:#1d2125;--panel:#262b30;--line:#3a4148;--text:#d7dde3;--mute:#8b96a1;--blue:#5aa9e6;
+--ok:#4cc38a;--warn:#f2b134;--bad:#e5534b;--info:#7aa6c9;--part:#b9c4cf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:13px/1.35 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:8px 14px;background:#15181b;border-bottom:1px solid var(--line)}
+header h1{font-size:15px;margin:0;font-weight:600;letter-spacing:.2px}
+.badge{padding:3px 9px;border-radius:3px;font-weight:600;font-size:12px;background:#30363c}
+.st-EXECUTE{background:#24543d;color:#bdf3d6}.st-ABORTED{background:#6b2421;color:#ffd6d3}
+.st-SUSPENDED,.st-STOPPING,.st-STARTING{background:#6a5113;color:#ffe9b3}
+.stack{display:flex;gap:4px}.stack i{width:12px;height:12px;border-radius:50%;background:#333a40;display:inline-block}
+.grow{flex:1}.mute{color:var(--mute)}
+main{display:grid;grid-template-columns:720px 1fr;gap:10px;padding:10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+.panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--mute);margin:0 0 6px;font-weight:600}
+#scene{display:block;background:#202428;border-radius:3px}
+.right{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;grid-column:1/-1}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 10px}
+.kpi b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mute);font-size:11px}
+.bar{height:5px;background:#353c43;border-radius:3px;margin-top:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:3px 5px;border-bottom:1px solid #30363c;text-align:left;font-size:12px}
+th{color:var(--mute);font-weight:600}
+.alarms{max-height:150px;overflow:auto}
+.al{display:flex;gap:6px;padding:3px 4px;border-left:4px solid var(--info);margin-bottom:3px;background:#2c3237;font-size:12px}
+.al.c2{border-color:var(--bad)}.al.c1{border-color:var(--warn)}.al.un{font-weight:600}
+button,select,input{background:#353c43;color:var(--text);border:1px solid #4a535c;border-radius:3px;padding:5px 9px;font:inherit;cursor:pointer}
+button:hover{background:#414952}button.go{border-color:#3d8a63}button.stop{border-color:#a8433d}
+button.act{background:#24543d}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.tabs button{padding:3px 8px;font-size:12px}.tabs button.on{background:#4a535c}
+canvas.chart{width:100%;height:190px;display:block;background:#202428;border-radius:3px}
+#visimg{width:190px;height:190px;image-rendering:pixelated;border-radius:3px;background:#000}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+#caption{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(10,12,14,.88);
+border:1px solid #4a535c;border-radius:6px;padding:10px 18px;font-size:19px;max-width:1100px;text-align:center;display:none}
+.gen{max-height:330px;overflow:auto}
+.full{grid-column:1/-1}
+.small{font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Rotary joint actuator - assembly &amp; test cell</h1>
+  <span class="badge" id="mode">AUTO</span>
+  <span class="badge" id="state">-</span>
+  <div class="stack" title="stack light"><i id="lr"></i><i id="la"></i><i id="lg"></i><i id="lb"></i></div>
+  <span class="grow"></span>
+  <span id="link" class="mute"></span>
+  <span id="mes" class="mute"></span>
+  <span id="clock" class="mute"></span>
+</header>
+<main>
+  <div>
+    <div class="panel">
+      <h2>Cell overview <span class="mute small" id="scenetxt"></span></h2>
+      <canvas id="scene" width="700" height="600"></canvas>
+    </div>
+    <div class="panel" style="margin-top:10px">
+      <h2>Operation</h2>
+      <div class="row">
+        <select id="modesel"><option value="1">Auto</option><option value="2">Manual</option></select>
+        <button class="go" onclick="tag('HMI_Cmd_Start')">Start</button>
+        <button class="stop" onclick="tag('HMI_Cmd_Stop')">Cycle stop</button>
+        <button onclick="tag('HMI_Cmd_Reset')">Fault reset</button>
+        <button onclick="tag('HMI_Cmd_Ack')">Acknowledge</button>
+        <button id="runout" onclick="toggleRunout()">Run-out</button>
+        <button onclick="tag('HMI_Cmd_CountReset')">Reset counters</button>
+      </div>
+      <div class="row" id="manualrow" style="display:none">
+        <span class="mute">Jog:</span>
+        <button onclick="tag('HMI_Jog_Index')" id="j_idx">Index dial</button>
+        <button onclick="tag('HMI_Jog_CovX')" id="j_covx">Cover slide</button>
+        <button onclick="tag('HMI_Jog_CovZ')" id="j_covz">Cover lift</button>
+        <button onclick="tag('HMI_Jog_CovVac')">Vacuum</button>
+        <button onclick="tag('HMI_Jog_EolClamp')" id="j_eolc">EOL clamp</button>
+        <button onclick="tag('HMI_Jog_EolPlug')" id="j_eolp">EOL plug</button>
+        <button onclick="tag('HMI_Jog_UnlX')" id="j_unlx">Unload slide</button>
+        <button onclick="tag('HMI_Jog_UnlZ')" id="j_unlz">Unload lift</button>
+        <button onclick="tag('HMI_Jog_UnlGrip')">Gripper</button>
+        <button onclick="tag('HMI_Cmd_Home')">Home tools</button>
+      </div>
+      <h2 style="margin-top:8px">Test bench (plant side, not part of the HMI)</h2>
+      <div class="row">
+        <button id="es1" onclick="estop(1)">E-stop panel</button>
+        <button id="es2" onclick="estop(2)">E-stop bench</button>
+        <button id="dr1" onclick="door(1)">Door 1</button>
+        <button onclick="sim({type:'button',name:'reset'})">Safety reset (blue button)</button>
+        <button onclick="sim({type:'curtain',seconds:2})">Hand in light curtain</button>
+        <button onclick="sim({type:'walk_in'})">Person walks to the robot</button>
+      </div>
+      <div class="row">
+        <select id="fault">
+          <option value="robot_drop">Robot drops the next part</option>
+          <option value="vacuum_leak">Cover vacuum leak</option>
+          <option value="dial_pin_stuck">Dial lock pin stuck</option>
+          <option value="camera_offline">Vision camera offline</option>
+          <option value="nutrunner_offline">Screwdriving system offline</option>
+          <option value="eol_offline">EOL tester stops answering</option>
+          <option value="seal_feeder_empty">Seal presenter empty</option>
+          <option value="air_low">Air pressure low</option>
+          <option value="es1_ch2_short">E-stop channel 2 shorted</option>
+          <option value="k1k2_welded">K1/K2 contact welded</option>
+          <option value="robot_sls_ignore">Robot ignores SLS request</option>
+          <option value="downstream_stopped">Downstream stops taking parts</option>
+          <option value="next_seal_inverted">Next part: seal inverted</option>
+          <option value="next_bearing_loose">Next part: bearing loose fit</option>
+          <option value="next_cross_thread">Next part: cross-threaded hole</option>
+          <option value="next_magnet">Next part: chipped rotor magnet</option>
+          <option value="next_backlash">Next part: gear backlash high</option>
+          <option value="next_seal_overpress">Next part: seal over-pressed</option>
+        </select>
+        <button onclick="inject(true)">Inject</button>
+        <button onclick="inject(false)">Clear</button>
+        <button id="mesbtn" onclick="toggleMes()">MES offline</button>
+        <span class="mute small" id="faults"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="kpis">
+      <div class="kpi"><span>Cycle time (last / avg / ideal)</span><b id="k_ct">-</b><span id="k_ct2"></span></div>
+      <div class="kpi"><span>OEE</span><b id="k_oee">-</b><span id="k_apq"></span>
+        <div class="bar"><i id="b_oee"></i></div></div>
+      <div class="kpi"><span>First-pass yield</span><b id="k_fpy">-</b><span id="k_fpy2"></span></div>
+      <div class="kpi"><span>Good / reject / reworked good</span><b id="k_cnt">-</b><span id="k_cnt2"></span></div>
+    </div>
+
+    <div class="panel">
+      <h2>Stations <span class="mute small">busy time in the last dwell</span></h2>
+      <table id="stations"></table>
+    </div>
+    <div class="panel">
+      <h2>Alarms <span class="mute small" id="alcount"></span></h2>
+      <div class="alarms" id="alarms"></div>
+      <h2 style="margin-top:8px">Safety</h2>
+      <div id="safety" class="small"></div>
+    </div>
+
+    <div class="panel full">
+      <div class="row tabs" id="tabs">
+        <button data-t="press" class="on">Press-fit F(s)</button>
+        <button data-t="vision">Vision</button>
+        <button data-t="screw">Screw torque-angle</button>
+        <button data-t="eol">EOL test</button>
+        <span class="grow"></span><span class="mute small" id="chartinfo"></span>
+      </div>
+      <div id="t_press"><canvas class="chart" id="c_press" width="900" height="190"></canvas></div>
+      <div id="t_vision" style="display:none"><div style="display:flex;gap:14px;align-items:flex-start">
+        <img id="visimg" alt="vision image"><div id="visres" class="small"></div></div></div>
+      <div id="t_screw" style="display:none"><canvas class="chart" id="c_screw" width="900" height="190"></canvas></div>
+      <div id="t_eol" style="display:none"><canvas class="chart" id="c_eol" width="900" height="190"></canvas></div>
+    </div>
+
+    <div class="panel full">
+      <h2>Traceability</h2>
+      <div class="row">
+        <input id="serial" placeholder="serial, e.g. RJA26343-00012" size="26">
+        <button onclick="lookup()">Look up</button>
+        <span class="mute small">recent:</span><span id="recent" class="small"></span>
+      </div>
+      <div class="gen" id="gen"></div>
+    </div>
+  </div>
+</main>
+<div id="caption"></div>
+<script>
+const $ = id => document.getElementById(id);
+let S = {}, META = {nok_text:{}, alarm_text:{}}, tab = 'press', runout = false, mesOn = true;
+fetch('/meta').then(r => r.json()).then(m => META = m);
+function post(url, body){ return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); }
+function tag(t, v=true){ post('/cmd/tag',{tag:t,value:v}); }
+function sim(c){ post('/cmd/sim',c); }
+function estop(w){ const on = !(S._scene||{})['estop'+w]; sim({type:'estop',which:w,value:on}); }
+function door(w){ const on = !(S._scene||{})['door'+w]; sim({type:'door',which:w,value:on}); }
+function inject(v){ sim({type:'inject',fault:$('fault').value,value:v}); }
+function toggleRunout(){ runout = !runout; tag('HMI_Cmd_RunOut', runout); }
+function toggleMes(){ mesOn = !mesOn; sim({type:'mes_online',value:mesOn}); }
+$('modesel').onchange = e => tag('HMI_ModeReq', parseInt(e.target.value));
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { tab = b.dataset.t;
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+  ['press','vision','screw','eol'].forEach(t => $('t_'+t).style.display = t === tab ? '' : 'none'); drawCharts(); });
+
+const OPN = {1:'load',2:'insert',4:'bearing',8:'seal',16:'vision',32:'screw',64:'EOL'};
+const STN = [['P1','Load + DMC + MES check-in (robot)'],['P2','Insert motor, press bearing + seal (robot, F/T)'],
+  ['P3','Vision: bearing / seal'],['P4','Cover + 6 screws torque/angle'],['P5','End-of-line motor test'],['P6','Unload: good / reject']];
+const pct = x => (100*x).toFixed(1)+' %';
+
+// ------------------------------------------------------------------ scene
+const cv = $('scene'), g = cv.getContext('2d');
+const SC = 255, OX = 0.62, OY = 0.62;   // px per m, world origin offset
+const P = (x,y) => [ (x+OX)*SC, (y+OY)*SC ];
+const POS_ANGLE = {1:150,2:210,3:270,4:330,5:30,6:90};
+function circ(x,y,r,fill,stroke,lw=1){ const [a,b]=P(x,y); g.beginPath(); g.arc(a,b,r*SC,0,7); if(fill){g.fillStyle=fill;g.fill();} if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke();} }
+function line(pts,color,lw=1,dash=[]){ g.beginPath(); pts.forEach((p,i)=>{const [a,b]=P(p[0],p[1]); i?g.lineTo(a,b):g.moveTo(a,b);}); g.strokeStyle=color; g.lineWidth=lw; g.setLineDash(dash); g.stroke(); g.setLineDash([]); }
+function rect(x,y,w,h,fill,stroke){ const [a,b]=P(x,y); g.beginPath(); g.rect(a,b,w*SC,h*SC); if(fill){g.fillStyle=fill;g.fill();} if(stroke){g.strokeStyle=stroke;g.lineWidth=1;g.stroke();} }
+function text(t,x,y,color='#8b96a1',size=11,align='center'){ const [a,b]=P(x,y); g.fillStyle=color; g.font=size+'px Segoe UI, Arial'; g.textAlign=align; g.fillText(t,a,b); }
+
+function partColor(nest){
+  const ser = (S.Nest_Serial||[])[nest-1]; if(!ser) return null;
+  if ((S.Nest_Nok||[])[nest-1]) return '#e5534b';
+  if ((S.Nest_Rework||[])[nest-1]) return '#c58af9';
+  const route = (S.Nest_Route||[])[nest-1], done = (S.Nest_Done||[])[nest-1];
+  return (route && (done & route) === route) ? '#4cc38a' : '#b9c4cf';
+}
+
+function drawScene(){
+  const s = S._scene; g.clearRect(0,0,cv.width,cv.height); if(!s || !s.robot) return;
+  // floor zones
+  rect(-0.55,-0.62,1.72,1.42,'#23282d',null);
+  line([[-0.55,0.80],[-0.55,-0.62],[1.17,-0.62],[1.17,0.80]],'#596470',3);     // fence, front open
+  line([[-0.55,0.80],[-0.22,0.80]],'#596470',3); line([[0.37,0.80],[0.50,0.80]],'#596470',3);
+  // rear doors
+  [[1,-0.05],[2,0.75]].forEach(([w,x]) => { const open = s['door'+w];
+    line([[x-0.17,-0.62],[x+0.17,-0.62]], open?'#e5534b':'#7d8994', 5); text('Door '+w, x, -0.66, open?'#e5534b':'#8b96a1', 10); });
+  // light curtain
+  line([[-0.22,0.80],[0.37,0.80]], s.curtain_broken?'#e5534b':'#4cc38a', 2, [5,4]);
+  text('light curtain', 0.07, 0.86, s.curtain_broken?'#e5534b':'#6d7883', 10);
+  // scanner fields around the robot (speed and separation monitoring)
+  const r = s.robot, sc = s.scanner || {};
+  if (sc.warn){ circ(r.tcp[0], r.tcp[1], sc.warn_r, 'rgba(242,177,52,0.06)', 'rgba(242,177,52,0.55)', 1); }
+  if (sc.warn) circ(r.tcp[0], r.tcp[1], sc.sp||0.5, sc.prot?'rgba(229,83,75,0.16)':null, sc.prot?'#e5534b':'rgba(229,83,75,0.45)', 1);
+  // dial
+  circ(0.62,0,0.33,'#2c3237','#55606b',2);
+  for (let p=1;p<=6;p++){ const a = POS_ANGLE[p]*Math.PI/180; text('P'+p, 0.62+0.43*Math.cos(a), 0.0+0.43*Math.sin(a)+0.015, '#a8b3bd', 12); }
+  const da = s.dial_angle || 0;
+  for (let n=1;n<=6;n++){ const a = (150 + 60*(n-1) + da) * Math.PI/180; const x = 0.62+0.25*Math.cos(a), y = 0.25*Math.sin(a);
+    circ(x,y,0.055,'#3a4148','#6d7883',1); const c = partColor(n); if (c) circ(x,y,0.042,c,null); }
+  // feeders, cover placer, EOL, unload
+  rect(-0.31,-0.36,0.12,0.12,s.robot && '#2f353b','#596470'); text('bearing', -0.25,-0.39,'#8b96a1',10);
+  rect(-0.11,-0.48,0.12,0.12,'#2f353b','#596470'); text('seal', -0.05,-0.51,'#8b96a1',10);
+  const cx = 1.03 + (0.84-1.03)*(s.cyl.covX||0);
+  rect(0.98,-0.52,0.12,0.16,'#2f353b','#596470'); text('covers '+s.cover_mag, 1.04,-0.55,'#8b96a1',10);
+  line([[1.03,-0.36],[0.84,-0.13]],'#596470',2); circ(cx,-0.13-(1-(s.cyl.covX||0))*0.23,0.03,s.cover_held?'#b9c4cf':'#454d55','#8b96a1');
+  rect(1.0,0.30,0.15,0.15,null,s.cyl.eolClamp>0.9?'#5aa9e6':'#596470'); text('EOL tester', 1.075, 0.50, s.eol.busy?'#5aa9e6':'#8b96a1', 10);
+  line([[1.0,0.36],[0.86,0.15]], s.cyl.eolPlug>0.9?'#5aa9e6':'#596470', 2, [3,3]);
+  if (s.eol.busy){ text(s.eol.t.toFixed(1)+' s', 1.075, 0.39, '#5aa9e6', 10); }
+  const ux = 0.62, uy = 0.25 + 0.27*(s.cyl.unlX||0);
+  line([[0.62,0.25],[0.62,0.55]],'#596470',2); circ(ux,uy,0.035,s.unl_part?'#b9c4cf':'#454d55','#8b96a1');
+  // outfeed + reject lane
+  line([[0.55,0.62],[1.95,0.62]],'#596470',10); text('good outfeed  '+s.good_out+'  (shipped '+s.shipped+')', 1.45, 0.70, '#8b96a1', 10);
+  for (let i=0;i<s.good_out;i++) circ(1.9-0.06*i,0.62,0.022,'#4cc38a',null);
+  line([[0.72,0.55],[1.25,1.0]],'#7a5f2e',8); text('reject / rework lane', 1.2, 0.80, '#b48a3c', 10);
+  (s.reject_lane||[]).forEach((p,i) => { const t = 1 - i*0.2; circ(0.72+(1.25-0.72)*t*0.9, 0.55+(1.0-0.55)*t*0.9, 0.022, '#e5534b', null); });
+  // drawer + tray
+  const dy = (s.drawer||0)*0.60;
+  rect(-0.22,0.33+dy,0.48,0.40,'#2a3035','#7d8994');
+  const tray = s.tray || {housing:[],orient:[],motor:[]};
+  for (let i=0;i<6;i++){ const x=[-0.05,0.05,0.15][i%3];
+    const hy=[0.40,0.48][Math.floor(i/3)]+dy, my=[0.58,0.66][Math.floor(i/3)]+dy;
+    if (tray.housing[i]) circ(x,hy,0.03,tray.orient[i]?'#9aa5b0':'#f2b134',null); else circ(x,hy,0.03,null,'#454d55');
+    if (tray.motor[i]) rect(x-0.025,my-0.025,0.05,0.05,'#7f8a95',null); else rect(x-0.025,my-0.025,0.05,0.05,null,'#454d55'); }
+  circ(-0.17,0.45+dy,0.035,s.rework_nest?'#c58af9':null,'#c58af9'); text('rwk', -0.17, 0.53+dy, '#c58af9', 9);
+  text('drawer', 0.30, 0.37+dy, '#6d7883', 10, 'left');
+  // robot
+  circ(0,0,0.11,'#30363c','#7d8994',2);
+  const col = s.robot.scale < 0.05 ? '#e5534b' : (s.robot.sls ? '#f2b134' : '#5aa9e6');
+  line([[0,0],[r.elbow[0],r.elbow[1]],[r.tcp[0],r.tcp[1]]], col, 9);
+  circ(r.elbow[0],r.elbow[1],0.035,'#30363c',col,2); circ(r.tcp[0],r.tcp[1],0.04,r.holding?'#b9c4cf':'#30363c',col,2);
+  text('robot '+(r.speed*1000).toFixed(0)+' mm/s'+(r.sls?'  SLS':'')+(s.robot.scale<0.05?'  STOP':''), 0, 0.17, col, 11);
+  // operator + panel
+  rect(0.45,0.88,0.14,0.08,'#2f353b','#596470'); text('panel', 0.52, 1.0, '#8b96a1', 10);
+  circ(0.62,0.92,0.02,s.estop1?'#e5534b':'#7a2e2a',null);
+  rect(1.62,1.45,0.30,0.20,'#2f353b','#596470'); text('rework bench', 1.77, 1.42, '#8b96a1', 10);
+  circ(1.58,1.50,0.02,s.estop2?'#e5534b':'#7a2e2a',null);
+  const o = s.operator; if (o){ circ(o.pos[0],o.pos[1],0.09,'rgba(90,169,230,0.25)','#5aa9e6',2);
+    text('operator: '+o.task+(o.carry?'  ('+o.carry+' reworked)':''), Math.min(o.pos[0],1.6), o.pos[1]+0.17, '#5aa9e6', 11); }
+  text('sep. '+(sc.d||0).toFixed(2)+' m   protective '+(sc.sp||0).toFixed(2)+' m', -0.5, 1.12, sc.prot?'#e5534b':(sc.warn?'#f2b134':'#6d7883'), 11, 'left');
+  $('scenetxt').textContent = 'sim t = ' + (s.sim_t||0).toFixed(1) + ' s  ·  speed ' + s.speed + 'x';
+}
+
+// ------------------------------------------------------------------ charts
+function chart(cid, series, o={}){
+  const c = $(cid), x = c.getContext('2d'), W = c.width, H = c.height, L = 46, R = 10, T = 10, B = 24;
+  x.clearRect(0,0,W,H);
+  let xs = [], ys = []; series.forEach(s => { xs = xs.concat(s.x); ys = ys.concat(s.y); });
+  (o.boxes||[]).forEach(b => { xs.push(b[0],b[1]); ys.push(b[2],b[3]); });
+  if (!xs.length) return;
+  let x0 = o.x0 ?? Math.min(...xs), x1 = o.x1 ?? Math.max(...xs), y0 = o.y0 ?? Math.min(0,...ys), y1 = o.y1 ?? Math.max(...ys)*1.08;
+  if (y1 === y0) y1 = y0 + 1;
+  const X = v => L + (v-x0)/(x1-x0)*(W-L-R), Y = v => H-B - (v-y0)/(y1-y0)*(H-T-B);
+  x.strokeStyle = '#3a4148'; x.fillStyle = '#8b96a1'; x.font = '10px Segoe UI'; x.lineWidth = 1;
+  for (let i=0;i<=4;i++){ const yv = y0+(y1-y0)*i/4; x.beginPath(); x.moveTo(L,Y(yv)); x.lineTo(W-R,Y(yv)); x.stroke(); x.textAlign='right'; x.fillText(+yv.toPrecision(3), L-4, Y(yv)+3); }
+  for (let i=0;i<=6;i++){ const xv = x0+(x1-x0)*i/6; x.textAlign='center'; x.fillText(+xv.toPrecision(3), X(xv), H-8); }
+  if (o.xl){ x.textAlign='right'; x.fillText(o.xl, W-R, H-B-4); } if (o.yl){ x.textAlign='left'; x.fillText(o.yl, L+4, T+10); }
+  (o.boxes||[]).forEach(b => { x.strokeStyle = b[4]||'#4cc38a'; x.setLineDash([4,3]); x.strokeRect(X(b[0]),Y(b[3]),X(b[1])-X(b[0]),Y(b[2])-Y(b[3])); x.setLineDash([]); });
+  series.forEach(s => { x.strokeStyle = s.c; x.lineWidth = s.w||1.5; x.beginPath(); s.x.forEach((v,i) => i ? x.lineTo(X(v),Y(s.y[i])) : x.moveTo(X(v),Y(s.y[i]))); x.stroke(); });
+}
+function drawCharts(){
+  const m = S._media || {};
+  if (tab === 'press'){
+    const ser = [], boxes = []; let info = [];
+    [['press_bearing','#5aa9e6'],['press_seal','#c58af9']].forEach(([k,c]) => { const d = m[k]; if(!d) return;
+      ser.push({x:d.data.curve.map(p=>p[0]), y:d.data.curve.map(p=>p[1]), c});
+      boxes.push([d.data.window_depth_mm[0]-0.25, d.data.window_depth_mm[0]-0.05, d.data.window_force_n[0], d.data.window_force_n[1], c]);
+      info.push(`${k.replace('press_','')}: ${d.serial}  ${d.data.press_force_n} N @ ${d.data.final_depth_mm} mm  ${d.data.code? '<b class=bad>NOK '+d.data.code+'</b>':'OK'}`); });
+    chart('c_press', ser, {xl:'displacement mm', yl:'force N (F/T sensor)', boxes, y1:2600});
+    $('chartinfo').innerHTML = info.join(' &nbsp;·&nbsp; ');
+  } else if (tab === 'vision'){
+    const d = m.vision; if (!d) return;
+    $('visimg').src = 'data:image/png;base64,' + d.png;
+    const r = d.data; $('visres').innerHTML = `<b>${d.serial}</b><br>${r.code? '<b class=bad>FAIL '+r.code+'</b> '+(META.nok_text[r.code]||'') : '<b class=ok>PASS</b>'}<br>
+      bearing offset ${r.bearing_offset_mm ?? '-'} mm (dx ${r.bearing_dx_mm ?? '-'}, dy ${r.bearing_dy_mm ?? '-'}) &nbsp; limit ${META.limits?.vis_bearing_offset_mm} mm<br>
+      seal: ${r.seal ?? '-'} &nbsp; offset ${r.seal_offset_mm ?? '-'} mm &nbsp; limit ${META.limits?.vis_seal_offset_mm} mm<br>
+      <span class=mute>radial edges + least-squares circle fits, 0.25 mm/px</span>`;
+    $('chartinfo').textContent = '';
+  } else if (tab === 'screw'){
+    const d = m.screws; if (!d) return;
+    const cols = ['#5aa9e6','#4cc38a','#f2b134','#c58af9','#e58a4b','#9aa5b0'];
+    const ser = d.data.screws.map((s,i) => ({x:s.curve.map(p=>p[0]), y:s.curve.map(p=>p[1]), c: s.ok? cols[i] : '#e5534b', w: s.ok?1.3:2.5}));
+    chart('c_screw', ser, {xl:'angle deg', yl:'torque Nm', y1:2.8, boxes:[[200,420,2.0,2.4,'#4cc38a']]});
+    $('chartinfo').innerHTML = d.serial + ' &nbsp; ' + d.data.screws.map(s => `#${s.hole} ${s.torque_nm} Nm / ${s.angle_deg}&deg;${s.ok?'':' <b class=bad>'+s.reason+'</b>'}`).join(' &nbsp;');
+  } else if (tab === 'eol'){
+    const d = m.eol; if (!d) return; const t = d.data.trace;
+    chart('c_eol', [{x:t.t, y:t.torque_out, c:'#5aa9e6'}, {x:t.t, y:t.iq, c:'#c58af9'}, {x:t.t, y:t.temp.map(v=>v-20), c:'#f2b134'}],
+      {xl:'time s', yl:'output torque Nm (blue) · Iq A (violet) · winding temp - 20 °C (amber)', y0:-2, y1:17});
+    const v = d.data; $('chartinfo').innerHTML = `${d.serial} &nbsp; ripple ${v.ripple_pct} % · backlash ${v.backlash_arcmin}' · no-load ${v.noload_current_a} A · ΔT ${v.temp_rise_c} °C · imbalance ${v.imbalance_pct} % · Kt ${v.kt_nm_per_a} ${v.code? '<b class=bad>FAIL '+v.code+'</b>':'<b class=ok>PASS</b>'}`;
+  }
+}
+
+// ------------------------------------------------------------------ panels
+function render(){
+  const st = S.StateText || '-';
+  $('state').textContent = st; $('state').className = 'badge st-' + st;
+  $('mode').textContent = S.CellMode === 2 ? 'MANUAL' : 'AUTO';
+  $('manualrow').style.display = S.CellMode === 2 ? '' : 'none';
+  if (document.activeElement !== $('modesel')) $('modesel').value = S.CellMode || 1;
+  $('lr').style.background = S.Stack_Red ? '#e5534b' : ''; $('la').style.background = S.Stack_Amber ? '#f2b134' : '';
+  $('lg').style.background = S.Stack_Green ? '#4cc38a' : ''; $('lb').style.background = S.Stack_Blue ? '#5aa9e6' : '';
+  $('link').innerHTML = S._connected ? 'OPC UA <span class=ok>connected</span>' : 'OPC UA <span class=bad>no link</span>';
+  $('mes').innerHTML = S.Mes_Online ? 'MES <span class=ok>online</span>' : 'MES <span class=bad>offline</span>';
+  $('clock').textContent = new Date().toLocaleTimeString();
+  const ideal = (S.IdealCycleTime_ms||0)/1000;
+  $('k_ct').textContent = ((S.LastCycleTime_ms||0)/1000).toFixed(1) + ' s';
+  $('k_ct2').textContent = 'avg ' + ((S.AvgCycleTime_ms||0)/1000).toFixed(1) + ' s · ideal ' + ideal.toFixed(1) + ' s · ' + (S.AvgCycleTime_ms? (3600000/S.AvgCycleTime_ms).toFixed(0):'-') + ' /h';
+  $('k_oee').textContent = pct(S.OEE||0); $('b_oee').style.width = (100*(S.OEE||0)) + '%';
+  $('k_apq').textContent = 'A ' + pct(S.OEE_Availability||0) + ' · P ' + pct(S.OEE_Performance||0) + ' · Q ' + pct(S.OEE_Quality||0);
+  $('k_fpy').textContent = pct(S.FPY||0); $('k_fpy2').textContent = (S.FirstPassGood||0) + ' of ' + (S.FirstPassTotal||0) + ' first-time parts';
+  $('k_cnt').textContent = (S.GoodCount||0) + ' / ' + (S.RejectCount||0) + ' / ' + (S.ReworkedGood||0);
+  $('k_cnt2').textContent = 'planned ' + (S.PlannedTime_s||0).toFixed(0) + ' s · down ' + (S.DownTime_s||0).toFixed(0) + ' s · starved ' + (S.StarvedTime_s||0).toFixed(0) + ' s';
+  // stations
+  const busy = S.Pos_BusyMs || [], maxb = Math.max(1, ...busy), dialIdx = S.DialIdx || 0;
+  let h = '<tr><th>Pos</th><th>Station</th><th>Serial at station</th><th>Step</th><th>Busy</th></tr>';
+  STN.forEach(([p,name],i) => { const nest = ((i - dialIdx + 12) % 6) + 1, ser = (S.Nest_Serial||[])[nest-1] || '';
+    const nok = (S.Nest_Nok||[])[nest-1], fc = (S.Nest_FailCode||[])[nest-1];
+    const b = busy[i]||0, bott = b === maxb && b > 0;
+    h += `<tr><td>${p}</td><td>${name}</td><td>${ser ? ser.slice(-5) : '<span class=mute>empty</span>'}${nok ? ' <b class=bad title="'+(META.nok_text[fc]||'')+'">NOK '+fc+'</b>' : ''}${(S.Nest_Rework||[])[nest-1] ? ' <span style="color:#c58af9">rwk</span>':''}</td>
+      <td>${(S.Pos_Step||[])[i] ?? ''}${(S.Pos_Done||[])[i] ? ' <span class=ok>done</span>':''}</td>
+      <td style="width:110px"><span class="${bott?'warn':''}">${(b/1000).toFixed(1)} s</span><div class=bar><i style="width:${100*b/maxb}%;background:${bott?'#f2b134':'#5aa9e6'}"></i></div></td></tr>`; });
+  $('stations').innerHTML = h;
+  // alarms
+  const al = S._alarms || [];
+  $('alcount').textContent = al.length ? al.length + ' active' : '';
+  $('alarms').innerHTML = al.length ? al.map(a => `<div class="al c${a.cls} ${a.unacked?'un':''}"><span>${a.code}</span><span class=grow>${a.text}</span><span class=mute>${(a.at_ms/1000).toFixed(0)} s</span></div>`).join('') : '<span class=mute>no active alarms</span>';
+  const sf = (k, ok, t) => `<span class="${ok?'ok':'bad'}">●</span> ${t} &nbsp;`;
+  $('safety').innerHTML = sf(0,S.Safety_EStopOk,'E-stops') + sf(0,S.Safety_DoorsOk,'doors') + sf(0,S.Safety_LcClear && !S.Safety_LcTrip,'light curtain')
+    + sf(0,S.Safety_WarnClear,'warning field') + sf(0,S.Safety_ProtClear,'protective field') + sf(0,S.Safety_PowerOn,'K1/K2 power')
+    + (S.Safety_SlsReq ? '<br><span class=warn>robot safely limited speed (250 mm/s)</span>' : '') + (S.Safety_RobotPaused ? '<br><span class=bad>robot protective stop (SS2), auto restart when clear</span>' : '')
+    + (S.Safety_ResetNeeded ? '<br><b class=bad>safety reset needed</b>' : '');
+  const sc = S._scene || {};
+  $('es1').classList.toggle('act', !!sc.estop1); $('es2').classList.toggle('act', !!sc.estop2); $('dr1').classList.toggle('act', !!sc.door1);
+  $('es1').textContent = sc.estop1 ? 'Release E-stop panel' : 'E-stop panel'; $('es2').textContent = sc.estop2 ? 'Release E-stop bench' : 'E-stop bench';
+  $('dr1').textContent = sc.door1 ? 'Close door 1' : 'Open door 1';
+  $('faults').textContent = (sc.faults||[]).length ? 'active: ' + sc.faults.join(', ') : '';
+  $('runout').classList.toggle('act', !!S.HMI_Cmd_RunOut);
+  const cap = S._caption || ''; $('caption').style.display = cap ? 'block' : 'none'; $('caption').textContent = cap;
+}
+
+async function lookup(serial){
+  serial = serial || $('serial').value.trim(); if (!serial) return; $('serial').value = serial;
+  const r = await fetch('/api/serial/' + encodeURIComponent(serial)); const g = await r.json();
+  if (g.error){ $('gen').innerHTML = '<span class=bad>' + g.error + '</span>'; return; }
+  let h = `<div class=row><b>${g.serial}</b> <span class="badge">${g.status}</span> created ${g.created.slice(11,19)} · reworks ${g.rework_count} · first pass ${g.first_pass===null?'-':(g.first_pass?'<span class=ok>yes</span>':'<span class=bad>no</span>')} ${g.completed? '· completed '+g.completed.slice(11,19):''}</div>`;
+  h += '<table><tr><th>Time</th><th>Station</th><th>Operation</th><th>Attempt</th><th>Result</th></tr>' + g.operations.map(o =>
+    `<tr><td>${o.ts.slice(11,23)}</td><td>${o.station}</td><td>${o.op}</td><td>${o.attempt}</td><td>${o.ok? '<span class=ok>OK</span>' : '<span class=bad>NOK '+o.code+'</span> '+(META.nok_text[o.code]||'')}</td></tr>`).join('') + '</table>';
+  const dev = g.devices.map(d => { const v = d.data; let s = '';
+    if (d.kind.startsWith('press')) s = `${v.press_force_n} N at ${v.final_depth_mm} mm (window ${v.window_force_n[0]}-${v.window_force_n[1]} N)`;
+    else if (d.kind === 'insert') s = `misalignment ${v.misalign_mm} mm, ${v.search_turns} spiral turns, peak ${v.peak_force_n} N`;
+    else if (d.kind === 'vision') s = `bearing offset ${v.bearing_offset_mm ?? '-'} mm, seal ${v.seal ?? '-'} ${v.seal_offset_mm!=null? '('+v.seal_offset_mm+' mm)':''}`;
+    else if (d.kind === 'screws') s = v.screws.map(x => `#${x.hole}: ${x.torque_nm} Nm / ${x.angle_deg}&deg;${x.ok?'':' <b class=bad>'+x.reason+'</b>'}`).join(', ');
+    else if (d.kind === 'eol') s = `ripple ${v.ripple_pct} %, backlash ${v.backlash_arcmin}', no-load ${v.noload_current_a} A, ΔT ${v.temp_rise_c} °C, imbalance ${v.imbalance_pct} %`;
+    return `<tr><td>${d.ts.slice(11,23)}</td><td>${d.kind}</td><td>${d.attempt}</td><td>${d.code? '<span class=bad>'+d.code+'</span>':'<span class=ok>OK</span>'}</td><td class=small>${s}</td></tr>`; }).join('');
+  h += '<h2 style="margin-top:8px">Device results</h2><table><tr><th>Time</th><th>Device</th><th>Att.</th><th>Res.</th><th>Values</th></tr>' + dev + '</table>';
+  if (g.rework.length) h += '<h2 style="margin-top:8px">Rework</h2><table>' + g.rework.map(w => `<tr><td>${w.ts.slice(11,19)}</td><td>NOK ${w.fail_code}</td><td>${w.action}</td><td>${w.success?'<span class=ok>re-entered</span>':'<span class=bad>scrapped</span>'}</td></tr>`).join('') + '</table>';
+  $('gen').innerHTML = h;
+}
+$('serial').onkeydown = e => { if (e.key === 'Enter') lookup(); };
+async function refreshParts(){
+  try { const r = await (await fetch('/api/parts?n=8')).json();
+    $('recent').innerHTML = (r.parts||[]).map(p => `<a href="#" onclick="lookup('${p.serial}');return false" class="${p.status==='OK'?'ok':(p.status.startsWith('NOK')||p.status==='SCRAP'?'bad':'mute')}">${p.serial.slice(-5)}</a>`).join(' '); } catch(e) {}
+}
+async function poll(){
+  try { S = await (await fetch('/state')).json(); render(); drawScene(); drawCharts(); } catch(e) {}
+  setTimeout(poll, 250);
+}
+poll(); refreshParts(); setInterval(refreshParts, 3000);
+window.lookup = lookup;
+</script>
+</body>
+</html>
