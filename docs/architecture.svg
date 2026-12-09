@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c9d3dc"/>
+    </marker>
+    <style>
+      .box{fill:#262b30;stroke:#55606b;stroke-width:1.5;rx:8}
+      .hi{stroke:#5aa9e6;stroke-width:2}
+      .t{fill:#e6ebf0;font-size:17px;font-weight:600}
+      .s{fill:#a8b3bd;font-size:12.5px}
+      .l{fill:#c9d3dc;font-size:12.5px}
+      .ln{stroke:#c9d3dc;stroke-width:1.6;fill:none}
+      .chip{fill:#30363c;stroke:#454d55;rx:4}
+      .ct{fill:#d7dde3;font-size:12px}
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#1d2125"/>
+  <text x="30" y="38" class="t" font-size="20">Virtual commissioning set-up: rotary actuator assembly and test cell</text>
+
+  <!-- PLC -->
+  <rect class="box hi" x="390" y="70" width="420" height="250"/>
+  <text x="410" y="98" class="t">Soft PLC  (IEC 61131-3 Structured Text)</text>
+  <text x="410" y="118" class="s">own ST compiler + cyclic runtime, 10 ms scan, ~0.3 ms per scan</text>
+  <g>
+    <rect class="chip" x="410" y="132" width="185" height="26"/><text x="420" y="150" class="ct">FB_CellSafety  SF1–SF6</text>
+    <rect class="chip" x="605" y="132" width="185" height="26"/><text x="615" y="150" class="ct">PackML states + modes</text>
+    <rect class="chip" x="410" y="166" width="185" height="26"/><text x="420" y="184" class="ct">FB_Robot  P1 + P2</text>
+    <rect class="chip" x="605" y="166" width="185" height="26"/><text x="615" y="184" class="ct">FB_Vision / Screw / Eol</text>
+    <rect class="chip" x="410" y="200" width="185" height="26"/><text x="420" y="218" class="ct">FB_Dial + part tracking</text>
+    <rect class="chip" x="605" y="200" width="185" height="26"/><text x="615" y="218" class="ct">FB_Unload  good / reject</text>
+    <rect class="chip" x="410" y="234" width="185" height="26"/><text x="420" y="252" class="ct">FB_Mes  handshake</text>
+    <rect class="chip" x="605" y="234" width="185" height="26"/><text x="615" y="252" class="ct">Alarms (64), OEE, FPY</text>
+  </g>
+  <text x="410" y="290" class="s">process image: 111 I/O points generated from one I/O list</text>
+  <text x="410" y="308" class="s">(io_map.py → GVL_IO.st + io_list.csv)</text>
+
+  <!-- OPC UA -->
+  <rect class="box" x="880" y="70" width="290" height="110"/>
+  <text x="900" y="98" class="t">OPC UA server</text>
+  <text x="900" y="120" class="s">247 PLC tags (arrays as OPC UA arrays)</text>
+  <text x="900" y="138" class="s">methods: WriteTag (HMI_* only),</text>
+  <text x="900" y="156" class="s">SimCommand (test bench)</text>
+
+  <!-- HMI -->
+  <rect class="box" x="880" y="230" width="290" height="140"/>
+  <text x="900" y="258" class="t">Web HMI  (OPC UA client)</text>
+  <text x="900" y="280" class="s">modes, start/stop/reset, alarms</text>
+  <text x="900" y="298" class="s">cycle time, OEE, FPY, bottleneck</text>
+  <text x="900" y="316" class="s">press / vision / torque / EOL charts</text>
+  <text x="900" y="334" class="s">per-serial traceability lookup</text>
+  <text x="900" y="352" class="s">high-performance HMI style</text>
+
+  <!-- MES -->
+  <rect class="box" x="880" y="420" width="290" height="150"/>
+  <text x="900" y="448" class="t">MES / traceability</text>
+  <text x="900" y="470" class="s">SQLite: part, op_result, device_result,</text>
+  <text x="900" y="488" class="s">screw, eol, rework, alarm_log, state_log</text>
+  <text x="900" y="506" class="s">check-in → route, "no record, no release"</text>
+  <text x="900" y="524" class="s">rework re-entry with a reduced route</text>
+  <text x="900" y="542" class="s">genealogy per serial</text>
+
+  <!-- Plant -->
+  <rect class="box" x="30" y="70" width="290" height="500"/>
+  <text x="50" y="98" class="t">Plant simulation</text>
+  <text x="50" y="118" class="s">I/O-level models, 10 ms step, lockstep</text>
+  <g>
+    <rect class="chip" x="50" y="134" width="250" height="40"/><text x="60" y="151" class="ct">6-axis robot: DH kinematics, IK,</text><text x="60" y="167" class="ct">SLS / SS2 speed scaling, F/T processes</text>
+    <rect class="chip" x="50" y="182" width="250" height="26"/><text x="60" y="200" class="ct">rotary dial, lock pin, nest sensors</text>
+    <rect class="chip" x="50" y="216" width="250" height="26"/><text x="60" y="234" class="ct">drawer + kitted trays, presenters</text>
+    <rect class="chip" x="50" y="250" width="250" height="40"/><text x="60" y="267" class="ct">press-fit F(s), spiral search insertion,</text><text x="60" y="283" class="ct">synthetic camera image + circle fits</text>
+    <rect class="chip" x="50" y="298" width="250" height="26"/><text x="60" y="316" class="ct">torque-angle screwdriving, 6 holes</text>
+    <rect class="chip" x="50" y="332" width="250" height="40"/><text x="60" y="349" class="ct">EOL: ripple, backlash, current,</text><text x="60" y="365" class="ct">thermal model of the actuator</text>
+    <rect class="chip" x="50" y="380" width="250" height="40"/><text x="60" y="397" class="ct">E-stops, doors, light curtain, scanner</text><text x="60" y="413" class="ct">(speed &amp; separation), K1/K2, air</text>
+    <rect class="chip" x="50" y="428" width="250" height="26"/><text x="60" y="446" class="ct">operator: trays, rework, walk-ins</text>
+    <rect class="chip" x="50" y="462" width="250" height="26"/><text x="60" y="480" class="ct">fault injection: 18 faults / defects</text>
+  </g>
+  <text x="50" y="516" class="s">hidden per-part attributes (interference,</text>
+  <text x="50" y="534" class="s">cogging, backlash...) found only by the</text>
+  <text x="50" y="552" class="s">station that can measure them</text>
+
+  <!-- tests -->
+  <rect class="box" x="390" y="420" width="420" height="150"/>
+  <text x="410" y="448" class="t">Commissioning tests  (pytest)</text>
+  <text x="410" y="470" class="s">same ST program + plant + MES, no OPC UA, faster than real time</text>
+  <text x="410" y="492" class="l">production, OEE, cycle stop, run-out, reject → rework → re-entry,</text>
+  <text x="410" y="510" class="l">NOK limit, tracking, 7 equipment faults, MES offline, manual jog,</text>
+  <text x="410" y="528" class="l">SF1–SF6 safety functions, OPC UA round trip, process models</text>
+  <text x="410" y="552" class="s">10 min of production in ~25 s</text>
+
+  <!-- arrows -->
+  <path class="ln" d="M320 190 H390" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="326" y="180" class="l">inputs /</text><text x="326" y="210" class="l">outputs</text>
+  <path class="ln" d="M810 125 H880" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="818" y="116" class="l">tags</text>
+  <path class="ln" d="M1025 180 V230" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="1035" y="210" class="l">OPC UA (opc.tcp)</text>
+  <path class="ln" d="M810 280 C850 280 850 470 880 470" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="818" y="380" class="l">MES</text><text x="818" y="396" class="l">handshake</text>
+  <path class="ln" d="M320 520 C360 600 840 610 880 545" marker-end="url(#a)"/>
+  <text x="520" y="612" class="l">device results keyed by serial (curves, torques, EOL data)</text>
+  <path class="ln" d="M1025 370 V420" marker-end="url(#a)"/>
+  <text x="1035" y="400" class="l">serial lookup (read-only)</text>
+  <path class="ln" d="M600 420 V320" marker-end="url(#a)"/>
+  <path class="ln" d="M180 570 C180 600 380 600 420 570" stroke-dasharray="4 3"/>
+</svg>
