@@ -1,0 +1,120 @@
+name,direction,type,address,group,description
+ES1_Ch1,input,BOOL,%IX0.0,safety,"E-stop operator panel, channel 1 (TRUE = released)"
+ES1_Ch2,input,BOOL,%IX0.1,safety,"E-stop operator panel, channel 2"
+ES2_Ch1,input,BOOL,%IX0.2,safety,"E-stop rework bench, channel 1"
+ES2_Ch2,input,BOOL,%IX0.3,safety,"E-stop rework bench, channel 2"
+DR1_Ch1,input,BOOL,%IX0.4,safety,"Rear guard door 1 interlock, channel 1 (TRUE = closed)"
+DR1_Ch2,input,BOOL,%IX0.5,safety,"Rear guard door 1 interlock, channel 2"
+DR2_Ch1,input,BOOL,%IX0.6,safety,"Rear guard door 2 interlock, channel 1"
+DR2_Ch2,input,BOOL,%IX0.7,safety,"Rear guard door 2 interlock, channel 2"
+LC_OSSD1,input,BOOL,%IX1.0,safety,Tray-load light curtain OSSD 1 (TRUE = clear)
+LC_OSSD2,input,BOOL,%IX1.1,safety,Tray-load light curtain OSSD 2
+SC_Prot1,input,BOOL,%IX1.2,safety,Laser scanner protective field OSSD 1 (TRUE = clear)
+SC_Prot2,input,BOOL,%IX1.3,safety,Laser scanner protective field OSSD 2
+SC_Warn1,input,BOOL,%IX1.4,safety,Laser scanner warning field output 1 (TRUE = clear)
+SC_Warn2,input,BOOL,%IX1.5,safety,Laser scanner warning field output 2
+K1K2_Off,input,BOOL,%IX1.6,safety,Safety contactors K1/K2 mirror contacts in series (TRUE = both open)
+Rob_StandstillOk,input,BOOL,%IX1.7,safety,Robot safety controller: safe standstill monitored
+Rob_SlsActive,input,BOOL,%IX2.0,safety,Robot safety controller: safely limited speed active
+Rob_InInfeedZone,input,BOOL,%IX2.1,safety,Robot safe zone output: tool inside the tray/drawer zone
+SC_PersonX_mm,input,INT,%IW100,safety,"Scanner person tracking: nearest person X (mm, diagnostic only)"
+SC_PersonY_mm,input,INT,%IW102,safety,"Scanner person tracking: nearest person Y (mm, diagnostic only)"
+K1K2_On,output,BOOL,%QX0.0,safety,"Safety contactors K1/K2: power to dial, nutrunner, EOL drive, air dump valve"
+Rob_EStopOk,output,BOOL,%QX0.1,safety,To robot external E-stop input (FALSE = stop cat. 1)
+Rob_ProtStopOk,output,BOOL,%QX0.2,safety,"To robot protective stop input (FALSE = SS2 stop, auto restart)"
+Rob_SlsReq,output,BOOL,%QX0.3,safety,To robot: safely limited speed request (250 mm/s)
+Drw_StoOff,output,BOOL,%QX0.4,safety,Drawer drive safe torque off released (FALSE = STO active)
+PB_Start,input,BOOL,%IX2.2,panel,Start push button
+PB_Stop,input,BOOL,%IX2.3,panel,"Stop push button (NC, TRUE = not pressed)"
+PB_Reset,input,BOOL,%IX2.4,panel,Safety reset push button (in sight of the cell)
+PB_TrayLoaded,input,BOOL,%IX2.5,panel,Tray loaded push button at the drawer
+Air_Ok,input,BOOL,%IX2.6,panel,Main air pressure switch
+Lamp_Reset,output,BOOL,%QX0.5,panel,Reset button lamp (flashing = reset needed)
+Stack_Red,output,BOOL,%QX0.6,panel,Stack light red
+Stack_Amber,output,BOOL,%QX0.7,panel,Stack light amber
+Stack_Green,output,BOOL,%QX1.0,panel,Stack light green
+Stack_Blue,output,BOOL,%QX1.1,panel,Stack light blue (operator call: tray / rework lane)
+Horn,output,BOOL,%QX1.2,panel,Start-up warning horn
+Drw_IsIn,input,BOOL,%IX2.7,infeed,Drawer in (tray at robot)
+Drw_IsOut,input,BOOL,%IX3.0,infeed,Drawer out (tray at operator)
+Drw_TrayPresent,input,BOOL,%IX3.1,infeed,Kitted tray present on the drawer
+Tray_HousingPresent,input,WORD,%IW104,infeed,"Housing part-present sensors, bit n = nest n+1 (6 nests)"
+Tray_HousingOrientOk,input,WORD,%IW106,infeed,"Housing orientation (key flat) sensors, bit n = nest n+1"
+Tray_MotorPresent,input,WORD,%IW108,infeed,"Motor-gear sub-assembly part-present sensors, bit n = nest n+1"
+Rwk_NestPresent,input,BOOL,%IX3.2,infeed,Rework re-entry nest occupied
+Fdr_BearingReady,input,BOOL,%IX3.3,infeed,Bearing presenter: part at pick position
+Fdr_SealReady,input,BOOL,%IX3.4,infeed,Seal presenter: part at pick position
+Drw_MoveIn,output,BOOL,%QX1.3,infeed,Drawer drive: move in
+Drw_MoveOut,output,BOOL,%QX1.4,infeed,Drawer drive: move out
+Dial_InPos,input,BOOL,%IX3.5,dial,Dial in position (cam switch)
+Dial_PinIn,input,BOOL,%IX3.6,dial,Lock pin engaged
+Dial_PinOut,input,BOOL,%IX3.7,dial,Lock pin retracted
+Dial_DriveFault,input,BOOL,%IX4.0,dial,Dial servo drive fault
+Dial_NestOcc,input,WORD,%IW110,dial,"Nest occupied sensors by station position, bit n = position n+1"
+Dial_Index,output,BOOL,%QX1.5,dial,Dial drive: index one station (60 deg) while TRUE
+Dial_PinRetract,output,BOOL,%QX1.6,dial,Lock pin cylinder: retract
+Rob_Ready,input,BOOL,%IX4.1,robot,"Robot in remote auto, program running, no fault"
+Rob_Busy,input,BOOL,%IX4.2,robot,Robot executing a job
+Rob_Done,input,BOOL,%IX4.3,robot,Job finished (held until Rob_Start drops)
+Rob_JobEcho,input,INT,%IW112,robot,Job number being executed / finished
+Rob_Result,input,INT,%IW114,robot,"Job result: 0 OK, else process NOK code"
+Rob_InHome,input,BOOL,%IX4.4,robot,Robot in home position
+Rob_ClearOfDial,input,BOOL,%IX4.5,robot,Robot outside the dial envelope
+Rob_Fault,input,BOOL,%IX4.6,robot,Robot controller fault
+Rob_SpeedPct,input,INT,%IW116,robot,Actual speed override in percent
+Rob_JobNo,output,INT,%QW100,robot,"Job to run (1 load housing, 2 load rework part, 3 insert motor, 4 press bearing, 5 press seal, 9 home)"
+Rob_Param,output,INT,%QW102,robot,Job parameter: tray nest number
+Rob_Start,output,BOOL,%QX1.7,robot,Job start (hold until Rob_Done)
+Rob_FaultReset,output,BOOL,%QX2.0,robot,Robot fault reset
+Dmc_Done,input,BOOL,%IX4.7,p1,DMC reader: read finished
+Dmc_Ok,input,BOOL,%IX5.0,p1,DMC reader: code decoded
+Dmc_Trigger,output,BOOL,%QX2.1,p1,DMC reader: trigger
+Vis_Ready,input,BOOL,%IX5.1,p3,Vision system ready
+Vis_Done,input,BOOL,%IX5.2,p3,Inspection finished
+Vis_Pass,input,BOOL,%IX5.3,p3,Inspection pass
+Vis_Code,input,INT,%IW118,p3,Inspection fail code (0 = pass)
+Vis_Trigger,output,BOOL,%QX2.2,p3,Inspection trigger
+Cov_XExt,input,BOOL,%IX5.4,p4,Cover slide over the dial
+Cov_XRet,input,BOOL,%IX5.5,p4,Cover slide over the magazine
+Cov_ZDown,input,BOOL,%IX5.6,p4,Cover lift down
+Cov_ZUp,input,BOOL,%IX5.7,p4,Cover lift up
+Cov_VacOk,input,BOOL,%IX6.0,p4,Cover vacuum switch
+Cov_MagEmpty,input,BOOL,%IX6.1,p4,Cover magazine empty
+Nr_Ready,input,BOOL,%IX6.2,p4,"Screwdriving system ready (spindle, feeder, gantry)"
+Nr_Busy,input,BOOL,%IX6.3,p4,Screwdriving cycle running
+Nr_Done,input,BOOL,%IX6.4,p4,Screwdriving cycle finished
+Nr_Ok,input,BOOL,%IX6.5,p4,All screws in torque and angle window
+Nr_ScrewOkMask,input,WORD,%IW120,p4,"Per-screw result, bit n = screw n+1 OK"
+Cov_X,output,BOOL,%QX2.3,p4,Cover slide: extend over the dial
+Cov_Z,output,BOOL,%QX2.4,p4,Cover lift: down
+Cov_Vac,output,BOOL,%QX2.5,p4,Cover vacuum on
+Nr_Start,output,BOOL,%QX2.6,p4,Screwdriving cycle start
+Nr_Prog,output,INT,%QW104,p4,"Screwdriving program (1 = 6x M4 cover, star pattern)"
+Eol_Clamped,input,BOOL,%IX6.6,p5,Test fixture clamped
+Eol_Unclamped,input,BOOL,%IX6.7,p5,Test fixture open
+Eol_PlugIn,input,BOOL,%IX7.0,p5,Power/encoder connector engaged
+Eol_PlugOut,input,BOOL,%IX7.1,p5,Connector retracted
+Eol_Ready,input,BOOL,%IX7.2,p5,EOL tester ready
+Eol_Busy,input,BOOL,%IX7.3,p5,EOL test running
+Eol_Done,input,BOOL,%IX7.4,p5,EOL test finished
+Eol_Pass,input,BOOL,%IX7.5,p5,EOL grade pass
+Eol_FailCode,input,INT,%IW122,p5,EOL fail code (0 = pass)
+Eol_Clamp,output,BOOL,%QX2.7,p5,Fixture clamp
+Eol_Plug,output,BOOL,%QX3.0,p5,Connector engage
+Eol_Start,output,BOOL,%QX3.1,p5,EOL test start
+Unl_ZDown,input,BOOL,%IX7.6,p6,Unload gripper down
+Unl_ZUp,input,BOOL,%IX7.7,p6,Unload gripper up
+Unl_XOut,input,BOOL,%IX8.0,p6,Unload slide over the chutes
+Unl_XIn,input,BOOL,%IX8.1,p6,Unload slide over the dial
+Unl_HasPart,input,BOOL,%IX8.2,p6,Part in unload gripper
+Div_RejectPos,input,BOOL,%IX8.3,p6,Diverter in reject position
+Div_GoodPos,input,BOOL,%IX8.4,p6,Diverter in good position
+Out_GoodFull,input,BOOL,%IX8.5,p6,Good-part outfeed conveyor full
+Rej_LaneFull,input,BOOL,%IX8.6,p6,Reject/rework lane full
+Rej_Entry,input,BOOL,%IX8.7,p6,Reject lane entry photo eye
+Out_Entry,input,BOOL,%IX9.0,p6,Good outfeed entry photo eye
+Unl_Z,output,BOOL,%QX3.2,p6,Unload gripper: down
+Unl_X,output,BOOL,%QX3.3,p6,Unload slide: out over the chutes
+Unl_Grip,output,BOOL,%QX3.4,p6,Unload gripper: close
+Div_Reject,output,BOOL,%QX3.5,p6,Diverter to reject lane
+Out_Conv,output,BOOL,%QX3.6,p6,Good outfeed conveyor run
