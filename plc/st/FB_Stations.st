@@ -204,7 +204,10 @@ END_VAR
                 END_IF
             END_IF
             IF job = 0 AND Waiting = 0 THEN
-                IF Rob_ClearOfDial THEN
+                (* nothing to do: the robot parks clear of the dial AND of the tray
+                   zone, or the drawer can never go out for a tray exchange
+                   (a robot stopped above the tray by a fault stayed there) *)
+                IF Rob_ClearOfDial AND NOT Rob_InInfeedZone THEN
                     Step := 90;
                 ELSE
                     job := 9; op := 0; param := 0;
@@ -526,8 +529,10 @@ END_VAR
             IF Eol_PlugIn THEN Step := 14;
             ELSIF tmr.Ms > 2000 THEN Fault := 502; END_IF
         14:
+            (* wait longer than one test (12 s): after a stop or a dropout the tester
+               may first finish the test it was running, whose result is discarded *)
             IF Eol_Ready AND NOT Eol_Done THEN Eol_Start := TRUE; Step := 15;
-            ELSIF tmr.Ms > 5000 THEN Fault := 504; END_IF
+            ELSIF tmr.Ms > 15000 THEN Fault := 504; END_IF
         15:
             IF Eol_Done THEN
                 IF Eol_Pass THEN code := 0; ELSE code := Eol_FailCode; END_IF
@@ -698,6 +703,10 @@ END_VAR
     END_FOR
     DwellActive := Step = 0 AND Dial_InPos AND Dial_PinIn AND NOT Dial_PinRetract;
     IF Dial_DriveFault THEN Fault := 204; END_IF
+    (* the index drive moves only while the chain runs: after an E-stop or a fault
+       in mid-index, power coming back must not finish the move behind the PLC's back.
+       Steps 12/13 command it again on restart and count the index when it lands. *)
+    IF NOT ((Run OR manual OR ManualIndex) AND Fault = 0) THEN Dial_Index := FALSE; END_IF
 
     IF (Run OR manual OR ManualIndex) AND Fault = 0 THEN
         CASE Step OF
@@ -737,9 +746,11 @@ END_VAR
             IF Dial_PinOut THEN Dial_Index := TRUE; Step := 12;
             ELSIF tmr.Ms > 1000 THEN Fault := 201; END_IF
         12:
+            Dial_Index := TRUE;
             IF NOT Dial_InPos THEN Step := 13;
             ELSIF tmr.Ms > 1000 THEN Fault := 202; END_IF
         13:
+            IF NOT Dial_InPos THEN Dial_Index := TRUE; END_IF
             IF Dial_InPos THEN
                 Dial_Index := FALSE;
                 Dial_PinRetract := FALSE;

@@ -36,6 +36,9 @@ hardware. Each would have cost time on site.
 | G | Cycle time 28 s instead of 18 s | busy bars showed the robot at 26 s per dwell | joint speed limits and approach moves re-tuned |
 | H | OEE performance read low after a start | the dial fill (5 cycles with no output) was counted | counters reset after the dial is full |
 | I | Missing seal not detected | seal-missing threshold tuned on the wrong grey level | threshold from measured image statistics |
+| J | E-stop in the middle of a dial index broke part tracking | found by the fault-recovery campaign ([06](06_fault_recovery.md)): the index output stayed on through the stop, so when power came back the dial finished its move while the PLC sequence was frozen; the index was never counted and every restart ended in fault 205 "part on a nest that should be empty" | the index drive is only commanded while the sequence runs; on restart the PLC drives the dial to the next detent and counts the index then (`test_estop_during_dial_index_keeps_tracking`, 3 positions) |
+| K | Cell starved for good after the robot lost the last housing of a tray | found by the fault-recovery campaign (seed 6): after the reset the robot had no job and stayed parked above the tray, and the drawer may not move while the robot is in the tray zone, so the tray exchange never started | with no job, the robot goes home unless it is clear of both the dial and the tray zone (`test_robot_drops_the_last_housing_of_a_tray`) |
+| L | EOL tester dropout in mid-test needed two resets | found by the fault-recovery campaign (2 of 6 dropouts): back online, the tester first finishes the test it was running (12 s), and the PLC faulted 504 "not ready" after 5 s | the PLC waits up to 15 s, longer than one test, for the tester to be ready (`test_eol_tester_dropout_during_a_test_needs_one_reset`) |
 
 ## Estimated time saved
 
@@ -47,7 +50,7 @@ the test suite does not replace but shortens to one confirming pass.
 
 | Item | On site (estimate) | In simulation |
 | --- | --- | --- |
-| Logic bugs A–E, G, H | ~25 h | found and fixed in the twin |
+| Logic bugs A–E, G, H, J–L | ~25 h | found and fixed in the twin |
 | Measurement bugs F, I | ~12 h | found and fixed in the twin |
 | Safety function tests | ~8 h first pass | ~5 min per run of `test_safety.py`, repeatable |
 | **Total** | **~45 h of line time** | **~1.5 h of test runs** |

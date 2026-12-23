@@ -131,6 +131,25 @@ def test_equipment_fault_and_recovery(warm, fault, code):
     assert c.tag("TotalCount") > n
 
 
+def test_eol_tester_dropout_during_a_test_needs_one_reset(warm):
+    """The tester drops out in the middle of a 12 s test. Back online it first
+    finishes that test; the PLC must wait for it rather than fault 504 again
+    (found by the fault-recovery campaign: 2 of 6 dropouts needed a second reset)."""
+    c = warm
+    assert c.run(60, until=lambda: c.plant.eol["busy"])
+    c.plant.inject("eol_offline")
+    assert c.run(60, until=lambda: c.state == "ABORTED")
+    c.run(3)
+    c.plant.inject("eol_offline", False)
+    c.run(1)
+    c.hmi("HMI_Cmd_Reset")
+    c.run(1)
+    n = c.tag("TotalCount")
+    c.start()
+    assert c.run(60, until=lambda: c.tag("TotalCount") > n)
+    assert c.state in ("EXECUTE", "SUSPENDED") and 504 not in c.alarms()
+
+
 def test_robot_drops_part(warm):
     c = warm
     c.plant.inject("robot_drop")
@@ -142,6 +161,27 @@ def test_robot_drops_part(warm):
     n = c.tag("TotalCount")
     c.run(120)
     assert c.tag("TotalCount") > n and c.state in ("EXECUTE", "SUSPENDED")
+
+
+def test_robot_drops_the_last_housing_of_a_tray(warm):
+    """The robot loses the last housing of the tray. After the reset it has no
+    job, and it must not stay parked above the tray: the drawer cannot go out
+    for the tray exchange while the robot is in the tray zone (found by the
+    fault-recovery campaign, seed 6: the cell starved for the rest of the run)."""
+    c = warm
+    assert c.run(120, until=lambda: c.tag("Rob_JobNo") == 1 and c.plant.robot.busy)
+    keep = c.tag("Rob_Param") - 1
+    c.plant.tray["housing"] = [i == keep for i in range(6)]
+    c.plant.inject("robot_drop")
+    assert c.run(60, until=lambda: c.state == "ABORTED")
+    assert c.tag("ActiveFaultCode") == 105
+    c.hmi("HMI_Cmd_Reset")
+    c.run(1)
+    c.start()
+    assert c.run(120, until=lambda: c.plant.drawer >= 0.995)       # tray exchange happens
+    n = c.tag("TotalCount")
+    c.run(120)
+    assert c.tag("TotalCount") > n
 
 
 def test_mes_offline_no_record_no_release(warm):

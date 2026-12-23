@@ -1,0 +1,2641 @@
+{
+ "conditions": {
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "process_defects": "injected defects off; natural part variation stays on",
+  "fault_at": "uniform over one 18 s cycle, after 150 s of production",
+  "operator_response_s_assumed": 60.0,
+  "repair_s_assumed": {
+   "vacuum_leak": 180,
+   "dial_pin_stuck": 300,
+   "cover_lift_stuck": 300,
+   "unload_z_stuck": 300,
+   "camera_offline": 120,
+   "nutrunner_offline": 120,
+   "eol_offline": 120,
+   "robot_drop": 60,
+   "dmc_noread": 0,
+   "cover_mag_empty": 60,
+   "seal_feeder_empty": 60,
+   "downstream_stopped": 0,
+   "air_low": 120,
+   "mes_offline": 120,
+   "estop_pressed": 30,
+   "door_opened": 30,
+   "hand_in_tray_opening": 0
+  }
+ },
+ "summary": {
+  "seal_feeder_empty": {
+   "trials": 6,
+   "reacted": 6,
+   "absorbed_without_stop": 0,
+   "detect_s_median": 7.06,
+   "detect_s_max": 11.12,
+   "code_ok": 0,
+   "code_checked": 0,
+   "codes_seen": [],
+   "recovered_first_try": 6,
+   "recovered": 6,
+   "restart_to_next_part_s_median": 9.6,
+   "restart_to_next_part_s_max": 9.8,
+   "parts_nok_caused": 0,
+   "assumed_operator_s": 120.0,
+   "mttr_estimate_s": 130.0
+  },
+  "nutrunner_offline": {
+   "trials": 6,
+   "reacted": 6,
+   "absorbed_without_stop": 0,
+   "detect_s_median": 12.65,
+   "detect_s_max": 20.84,
+   "code_ok": 6,
+   "code_checked": 6,
+   "codes_seen": [
+    405
+   ],
+   "recovered_first_try": 6,
+   "recovered": 6,
+   "restart_to_next_part_s_median": 14.8,
+   "restart_to_next_part_s_max": 14.8,
+   "parts_nok_caused": 0,
+   "assumed_operator_s": 180.0,
+   "mttr_estimate_s": 195.0
+  },
+  "door_opened": {
+   "trials": 6,
+   "reacted": 6,
+   "absorbed_without_stop": 0,
+   "detect_s_median": 0.01,
+   "detect_s_max": 0.01,
+   "code_ok": 6,
+   "code_checked": 6,
+   "codes_seen": [
+    4
+   ],
+   "recovered_first_try": 6,
+   "recovered": 6,
+   "restart_to_next_part_s_median": 16.4,
+   "restart_to_next_part_s_max": 19.35,
+   "parts_nok_caused": 0,
+   "assumed_operator_s": 90.0,
+   "mttr_estimate_s": 106.0
+  },
+  "estop_pressed": {
+   "trials": 6,
+   "reacted": 6,
+   "absorbed_without_stop": 0,
+   "detect_s_median": 0.01,
+   "detect_s_max": 0.01,
+   "code_ok": 6,
+   "code_checked": 6,
+   "codes_seen": [
+    1
+   ],
+   "recovered_first_try": 6,
+   "recovered": 6,
+   "restart_to_next_part_s_median": 10.4,
+   "restart_to_next_part_s_max": 18.91,
+   "parts_nok_caused": 0,
+   "assumed_operator_s": 90.0,
+   "mttr_estimate_s": 100.0
+  },
+  "cover_mag_empty": {
+   "trials": 6,
+   "reacted": 6,
+   "absorbed_without_stop": 0,
+   "detect_s_median": 14.55,
+   "detect_s_max": 15.42,
+   "code_ok": 6,
+   "code_checked": 6,
+   "codes_seen": [
+    401
+   ],
+   "recovered_first_try": 6,
+   "recovered": 6,
+   "restart_to_next_part_s_median": 16.6,
+   "restart_to_next_part_s_max": 20.24,
+   "parts_nok_caused": 1,
+   "assumed_operator_s": 120.0,
+   "mttr_estimate_s": 137.0
+  },
+  "vacuum_leak": {
+   "trials": 6,
+   "reacted": 6,
+   "absorbed_without_stop": 0,
+   "detect_s_median": 9.2,
+   "detect_s_max": 25.33,
+   "code_ok": 6,
+   "code_checked": 6,
+   "codes_seen": [
+    402
+   ],
+   "recovered_first_try": 6,
+   "recovered": 6,
+   "restart_to_next_part_s_median": 21.1,
+   "restart_to_next_part_s_max": 33.53,
+   "parts_nok_caused": 0,
+   "assumed_operator_s": 240.0,
+   "mttr_estimate_s": 261.0
+  },
+  "dmc_noread": {
+   "trials": 6,
+   "reacted": 0,
+   "absorbed_without_stop": 6,
+   "detect_s_median": null,
+   "detect_s_max": null,
+   "code_ok": 0,
+   "code_checked": 0,
+   "codes_seen": [],
+   "recovered_first_try": 0,
+   "recovered": 6,
+   "restart_to_next_part_s_median": null,
+   "restart_to_next_part_s_max": null,
+   "parts_nok_caused": 0,
+   "assumed_operator_s": null,
+   "mttr_estimate_s": null
+  },
+  "mes_offline": {
+   "trials": 6,
+   "reacted": 6,
+   "absorbed_without_stop": 0,
+   "detect_s_median": 1.81,
+   "detect_s_max": 2.01,
+   "code_ok": 6,
+   "code_checked": 6,
+   "codes_seen": [
+    22,
+    23
+   ],
+   "recovered_first_try": 6,
+   "recovered": 6,
+   "restart_to_next_part_s_median": 9.3,
+   "restart_to_next_part_s_max": 18.25,
+   "parts_nok_caused": 0,
+   "assumed_operator_s": 180.0,
+   "mttr_estimate_s": 189.0
+  },
+  "unload_z_stuck": {
+   "trials": 6,
+   "reacted": 6,
+   "absorbed_without_stop": 0,
+   "detect_s_median": 5.88,
+   "detect_s_max": 16.68,
+   "code_ok": 6,
+   "code_checked": 6,
+   "codes_seen": [
+    601
+   ],
+   "recovered_first_try": 6,
+   "recovered": 6,
+   "restart_to_next_part_s_median": 3.6,
+   "restart_to_next_part_s_max": 3.63,
+   "parts_nok_caused": 0,
+   "assumed_operator_s": 360.0,
+   "mttr_estimate_s": 364.0
+  },
+  "eol_offline": {
+   "trials": 6,
+   "reacted": 6,
+   "absorbed_without_stop": 0,
+   "detect_s_median": 24.29,
+   "detect_s_max": 29.37,
+   "code_ok": 6,
+   "code_checked": 6,
+   "codes_seen": [
+    503,
+    504
+   ],
+   "recovered_first_try": 6,
+   "recovered": 6,
+   "restart_to_next_part_s_median": 20.9,
+   "restart_to_next_part_s_max": 25.95,
+   "parts_nok_caused": 1,
+   "assumed_operator_s": 180.0,
+   "mttr_estimate_s": 201.0
+  },
+  "downstream_stopped": {
+   "trials": 6,
+   "reacted": 6,
+   "absorbed_without_stop": 0,
+   "detect_s_median": 117.38,
+   "detect_s_max": 148.29,
+   "code_ok": 0,
+   "code_checked": 0,
+   "codes_seen": [
+    606
+   ],
+   "recovered_first_try": 6,
+   "recovered": 6,
+   "restart_to_next_part_s_median": 21.3,
+   "restart_to_next_part_s_max": 23.05,
+   "parts_nok_caused": 0,
+   "assumed_operator_s": 60.0,
+   "mttr_estimate_s": 81.0
+  },
+  "air_low": {
+   "trials": 6,
+   "reacted": 6,
+   "absorbed_without_stop": 0,
+   "detect_s_median": 0.01,
+   "detect_s_max": 0.01,
+   "code_ok": 6,
+   "code_checked": 6,
+   "codes_seen": [
+    20
+   ],
+   "recovered_first_try": 6,
+   "recovered": 6,
+   "restart_to_next_part_s_median": 11.3,
+   "restart_to_next_part_s_max": 13.43,
+   "parts_nok_caused": 0,
+   "assumed_operator_s": 180.0,
+   "mttr_estimate_s": 191.0
+  },
+  "robot_drop": {
+   "trials": 6,
+   "reacted": 6,
+   "absorbed_without_stop": 0,
+   "detect_s_median": 3.45,
+   "detect_s_max": 8.02,
+   "code_ok": 6,
+   "code_checked": 6,
+   "codes_seen": [
+    105
+   ],
+   "recovered_first_try": 6,
+   "recovered": 6,
+   "restart_to_next_part_s_median": 12.8,
+   "restart_to_next_part_s_max": 21.94,
+   "parts_nok_caused": 0,
+   "assumed_operator_s": 120.0,
+   "mttr_estimate_s": 133.0
+  },
+  "dial_pin_stuck": {
+   "trials": 6,
+   "reacted": 6,
+   "absorbed_without_stop": 0,
+   "detect_s_median": 11.14,
+   "detect_s_max": 18.07,
+   "code_ok": 6,
+   "code_checked": 6,
+   "codes_seen": [
+    201
+   ],
+   "recovered_first_try": 6,
+   "recovered": 6,
+   "restart_to_next_part_s_median": 5.2,
+   "restart_to_next_part_s_max": 5.16,
+   "parts_nok_caused": 0,
+   "assumed_operator_s": 360.0,
+   "mttr_estimate_s": 365.0
+  },
+  "hand_in_tray_opening": {
+   "trials": 6,
+   "reacted": 5,
+   "absorbed_without_stop": 0,
+   "detect_s_median": 0.01,
+   "detect_s_max": 0.01,
+   "code_ok": 5,
+   "code_checked": 5,
+   "codes_seen": [
+    7,
+    16
+   ],
+   "recovered_first_try": 6,
+   "recovered": 6,
+   "restart_to_next_part_s_median": 9.2,
+   "restart_to_next_part_s_max": 23.91,
+   "parts_nok_caused": 0,
+   "assumed_operator_s": 60.0,
+   "mttr_estimate_s": 69.0
+  },
+  "cover_lift_stuck": {
+   "trials": 6,
+   "reacted": 6,
+   "absorbed_without_stop": 0,
+   "detect_s_median": 13.27,
+   "detect_s_max": 17.24,
+   "code_ok": 6,
+   "code_checked": 6,
+   "codes_seen": [
+    403
+   ],
+   "recovered_first_try": 6,
+   "recovered": 6,
+   "restart_to_next_part_s_median": 18.1,
+   "restart_to_next_part_s_max": 29.73,
+   "parts_nok_caused": 0,
+   "assumed_operator_s": 360.0,
+   "mttr_estimate_s": 378.0
+  },
+  "camera_offline": {
+   "trials": 6,
+   "reacted": 6,
+   "absorbed_without_stop": 0,
+   "detect_s_median": 9.49,
+   "detect_s_max": 27.69,
+   "code_ok": 6,
+   "code_checked": 6,
+   "codes_seen": [
+    302
+   ],
+   "recovered_first_try": 6,
+   "recovered": 6,
+   "restart_to_next_part_s_median": 19.5,
+   "restart_to_next_part_s_max": 28.53,
+   "parts_nok_caused": 0,
+   "assumed_operator_s": 180.0,
+   "mttr_estimate_s": 200.0
+  }
+ },
+ "events": [
+  {
+   "seed": 1,
+   "fault": "seal_feeder_empty",
+   "t_inject": 197.38,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 2.05,
+   "state": "SUSPENDED",
+   "first_out": 0,
+   "alarms": [],
+   "code_expected": null,
+   "code_ok": null,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 9.65,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 1,
+   "fault": "nutrunner_offline",
+   "t_inject": 367.88,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 13.11,
+   "state": "ABORTED",
+   "first_out": 405,
+   "alarms": [
+    405
+   ],
+   "code_expected": [
+    404,
+    405
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 14.8,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 1,
+   "fault": "door_opened",
+   "t_inject": 564.23,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "ABORTED",
+   "first_out": 4,
+   "alarms": [
+    4
+   ],
+   "code_expected": [
+    4
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 19.35,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 1,
+   "fault": "estop_pressed",
+   "t_inject": 748.24,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "ABORTED",
+   "first_out": 1,
+   "alarms": [
+    1
+   ],
+   "code_expected": [
+    1
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 14.14,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 1,
+   "fault": "cover_mag_empty",
+   "t_inject": 918.24,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 15.42,
+   "state": "EXECUTE",
+   "first_out": 0,
+   "alarms": [
+    401
+   ],
+   "code_expected": [
+    401
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 16.47,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 1,
+   "fault": "vacuum_leak",
+   "t_inject": 1109.85,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 4.71,
+   "state": "ABORTED",
+   "first_out": 402,
+   "alarms": [
+    402
+   ],
+   "code_expected": [
+    402
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 20.83,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 1,
+   "fault": "dmc_noread",
+   "t_inject": 1289.8,
+   "state_before": "EXECUTE",
+   "reacted": false,
+   "absorbed": true,
+   "detect_s": null,
+   "state": "EXECUTE",
+   "first_out": 0,
+   "alarms": [],
+   "code_expected": null,
+   "code_ok": null,
+   "recovered": true,
+   "reset_tries": 0,
+   "restart_to_next_part_s": null,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 1,
+   "fault": "mes_offline",
+   "t_inject": 1460.41,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 1.63,
+   "state": "ABORTED",
+   "first_out": 22,
+   "alarms": [
+    22
+   ],
+   "code_expected": [
+    22
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 18.25,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 1,
+   "fault": "unload_z_stuck",
+   "t_inject": 1634.47,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 9.38,
+   "state": "ABORTED",
+   "first_out": 601,
+   "alarms": [
+    601
+   ],
+   "code_expected": [
+    601
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 3.63,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 1,
+   "fault": "eol_offline",
+   "t_inject": 1817.35,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 21.5,
+   "state": "ABORTED",
+   "first_out": 503,
+   "alarms": [
+    503
+   ],
+   "code_expected": [
+    503,
+    504
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 18.09,
+   "parts_nok_caused": 1,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 1,
+   "fault": "downstream_stopped",
+   "t_inject": 2023.31,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 140.62,
+   "state": "SUSPENDED",
+   "first_out": 0,
+   "alarms": [
+    606
+   ],
+   "code_expected": null,
+   "code_ok": null,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 0.51,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 1,
+   "fault": "air_low",
+   "t_inject": 2335.89,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "ABORTED",
+   "first_out": 20,
+   "alarms": [
+    20
+   ],
+   "code_expected": [
+    20
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 9.59,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 1,
+   "fault": "robot_drop",
+   "t_inject": 2512.57,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 6.16,
+   "state": "ABORTED",
+   "first_out": 105,
+   "alarms": [
+    105
+   ],
+   "code_expected": [
+    105
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 21.94,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 1,
+   "fault": "dial_pin_stuck",
+   "t_inject": 2704.18,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 11.05,
+   "state": "ABORTED",
+   "first_out": 201,
+   "alarms": [
+    201
+   ],
+   "code_expected": [
+    201
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 5.16,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 1,
+   "fault": "hand_in_tray_opening",
+   "t_inject": 2888.15,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "EXECUTE",
+   "first_out": 0,
+   "alarms": [
+    16
+   ],
+   "code_expected": [
+    7,
+    16
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 11.7,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 1,
+   "fault": "cover_lift_stuck",
+   "t_inject": 3070.78,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 14.58,
+   "state": "ABORTED",
+   "first_out": 403,
+   "alarms": [
+    403
+   ],
+   "code_expected": [
+    403
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 17.86,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 1,
+   "fault": "camera_offline",
+   "t_inject": 3267.18,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 7.33,
+   "state": "ABORTED",
+   "first_out": 302,
+   "alarms": [
+    302
+   ],
+   "code_expected": [
+    302
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 20.83,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 1,
+   "integrity": {
+    "unload_records": 164,
+    "plc_total": 164,
+    "records_match_plc": true,
+    "serials_shipped_good_twice": [],
+    "good_with_uncovered_failed_op": [],
+    "reworked_and_shipped": 1
+   },
+   "total": 164,
+   "sim_s": 3449.3
+  },
+  {
+   "seed": 2,
+   "fault": "mes_offline",
+   "t_inject": 199.33,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 1.99,
+   "state": "ABORTED",
+   "first_out": 22,
+   "alarms": [
+    22,
+    23
+   ],
+   "code_expected": [
+    22
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 9.32,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 2,
+   "fault": "air_low",
+   "t_inject": 380.13,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "ABORTED",
+   "first_out": 20,
+   "alarms": [
+    20
+   ],
+   "code_expected": [
+    20
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 13.09,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 2,
+   "fault": "robot_drop",
+   "t_inject": 556.4,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 4.77,
+   "state": "ABORTED",
+   "first_out": 105,
+   "alarms": [
+    105
+   ],
+   "code_expected": [
+    105
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 17.37,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 2,
+   "fault": "estop_pressed",
+   "t_inject": 739.25,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "ABORTED",
+   "first_out": 1,
+   "alarms": [
+    1
+   ],
+   "code_expected": [
+    1
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 5.76,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 2,
+   "fault": "eol_offline",
+   "t_inject": 915.87,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 16.48,
+   "state": "ABORTED",
+   "first_out": 504,
+   "alarms": [
+    504
+   ],
+   "code_expected": [
+    503,
+    504
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 18.1,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 2,
+   "fault": "vacuum_leak",
+   "t_inject": 1113.5,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 16.7,
+   "state": "ABORTED",
+   "first_out": 402,
+   "alarms": [
+    402
+   ],
+   "code_expected": [
+    402
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 28.7,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 2,
+   "fault": "dmc_noread",
+   "t_inject": 1329.13,
+   "state_before": "EXECUTE",
+   "reacted": false,
+   "absorbed": true,
+   "detect_s": null,
+   "state": "EXECUTE",
+   "first_out": 0,
+   "alarms": [],
+   "code_expected": null,
+   "code_ok": null,
+   "recovered": true,
+   "reset_tries": 0,
+   "restart_to_next_part_s": null,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 2,
+   "fault": "unload_z_stuck",
+   "t_inject": 1503.34,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 2.37,
+   "state": "ABORTED",
+   "first_out": 601,
+   "alarms": [
+    601
+   ],
+   "code_expected": [
+    601
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 3.63,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 2,
+   "fault": "cover_mag_empty",
+   "t_inject": 1669.9,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 14.71,
+   "state": "EXECUTE",
+   "first_out": 0,
+   "alarms": [
+    401
+   ],
+   "code_expected": [
+    401
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 19.35,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 2,
+   "fault": "camera_offline",
+   "t_inject": 1874.74,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 11.65,
+   "state": "ABORTED",
+   "first_out": 302,
+   "alarms": [
+    302
+   ],
+   "code_expected": [
+    302
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 18.06,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 2,
+   "fault": "seal_feeder_empty",
+   "t_inject": 2074.8,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 5.99,
+   "state": "SUSPENDED",
+   "first_out": 0,
+   "alarms": [],
+   "code_expected": null,
+   "code_ok": null,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 9.43,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 2,
+   "fault": "downstream_stopped",
+   "t_inject": 2251.85,
+   "state_before": "SUSPENDED",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "SUSPENDED",
+   "first_out": 0,
+   "alarms": [],
+   "code_expected": null,
+   "code_ok": null,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 19.77,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 2,
+   "fault": "door_opened",
+   "t_inject": 2441.55,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "ABORTED",
+   "first_out": 4,
+   "alarms": [
+    4
+   ],
+   "code_expected": [
+    4
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 13.95,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 2,
+   "fault": "nutrunner_offline",
+   "t_inject": 2612.48,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 13.74,
+   "state": "ABORTED",
+   "first_out": 405,
+   "alarms": [
+    405
+   ],
+   "code_expected": [
+    404,
+    405
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 14.79,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 2,
+   "fault": "hand_in_tray_opening",
+   "t_inject": 2798.21,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "EXECUTE",
+   "first_out": 0,
+   "alarms": [
+    16
+   ],
+   "code_expected": [
+    7,
+    16
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 5.48,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 2,
+   "fault": "cover_lift_stuck",
+   "t_inject": 2961.86,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 3.72,
+   "state": "ABORTED",
+   "first_out": 403,
+   "alarms": [
+    403
+   ],
+   "code_expected": [
+    403
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 18.23,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 2,
+   "fault": "dial_pin_stuck",
+   "t_inject": 3141.0,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 11.24,
+   "state": "ABORTED",
+   "first_out": 201,
+   "alarms": [
+    201
+   ],
+   "code_expected": [
+    201
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 5.16,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 2,
+   "integrity": {
+    "unload_records": 157,
+    "plc_total": 157,
+    "records_match_plc": true,
+    "serials_shipped_good_twice": [],
+    "good_with_uncovered_failed_op": [],
+    "reworked_and_shipped": 0
+   },
+   "total": 157,
+   "sim_s": 3311.4
+  },
+  {
+   "seed": 3,
+   "fault": "dmc_noread",
+   "t_inject": 194.6,
+   "state_before": "EXECUTE",
+   "reacted": false,
+   "absorbed": true,
+   "detect_s": null,
+   "state": "EXECUTE",
+   "first_out": 0,
+   "alarms": [],
+   "code_expected": null,
+   "code_ok": null,
+   "recovered": true,
+   "reset_tries": 0,
+   "restart_to_next_part_s": null,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 3,
+   "fault": "unload_z_stuck",
+   "t_inject": 368.52,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 1.89,
+   "state": "ABORTED",
+   "first_out": 601,
+   "alarms": [
+    601
+   ],
+   "code_expected": [
+    601
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 3.63,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 3,
+   "fault": "eol_offline",
+   "t_inject": 535.2,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 22.33,
+   "state": "ABORTED",
+   "first_out": 503,
+   "alarms": [
+    503
+   ],
+   "code_expected": [
+    503,
+    504
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 18.91,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 3,
+   "fault": "estop_pressed",
+   "t_inject": 745.95,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "ABORTED",
+   "first_out": 1,
+   "alarms": [
+    1
+   ],
+   "code_expected": [
+    1
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 10.46,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 3,
+   "fault": "downstream_stopped",
+   "t_inject": 914.6,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 109.14,
+   "state": "SUSPENDED",
+   "first_out": 0,
+   "alarms": [],
+   "code_expected": null,
+   "code_ok": null,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 22.93,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 3,
+   "fault": "door_opened",
+   "t_inject": 1203.41,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "ABORTED",
+   "first_out": 4,
+   "alarms": [
+    4
+   ],
+   "code_expected": [
+    4
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 3.86,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 3,
+   "fault": "cover_lift_stuck",
+   "t_inject": 1377.96,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 11.96,
+   "state": "ABORTED",
+   "first_out": 403,
+   "alarms": [
+    403
+   ],
+   "code_expected": [
+    403
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 17.86,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 3,
+   "fault": "air_low",
+   "t_inject": 1568.81,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "ABORTED",
+   "first_out": 20,
+   "alarms": [
+    20
+   ],
+   "code_expected": [
+    20
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 9.42,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 3,
+   "fault": "vacuum_leak",
+   "t_inject": 1732.52,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 12.27,
+   "state": "ABORTED",
+   "first_out": 402,
+   "alarms": [
+    402
+   ],
+   "code_expected": [
+    402
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 17.86,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 3,
+   "fault": "dial_pin_stuck",
+   "t_inject": 1930.65,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 16.16,
+   "state": "ABORTED",
+   "first_out": 201,
+   "alarms": [
+    201
+   ],
+   "code_expected": [
+    201
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 5.16,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 3,
+   "fault": "mes_offline",
+   "t_inject": 2108.85,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 1.71,
+   "state": "ABORTED",
+   "first_out": 22,
+   "alarms": [
+    22,
+    23
+   ],
+   "code_expected": [
+    22
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 18.06,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 3,
+   "fault": "seal_feeder_empty",
+   "t_inject": 2299.86,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 11.12,
+   "state": "SUSPENDED",
+   "first_out": 0,
+   "alarms": [],
+   "code_expected": null,
+   "code_ok": null,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 9.43,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 3,
+   "fault": "hand_in_tray_opening",
+   "t_inject": 2475.19,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "EXECUTE",
+   "first_out": 0,
+   "alarms": [
+    16
+   ],
+   "code_expected": [
+    7,
+    16
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 5.4,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 3,
+   "fault": "cover_mag_empty",
+   "t_inject": 2648.65,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 14.92,
+   "state": "EXECUTE",
+   "first_out": 0,
+   "alarms": [
+    401
+   ],
+   "code_expected": [
+    401
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 16.79,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 3,
+   "fault": "nutrunner_offline",
+   "t_inject": 2849.19,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 20.84,
+   "state": "ABORTED",
+   "first_out": 405,
+   "alarms": [
+    405
+   ],
+   "code_expected": [
+    404,
+    405
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 14.79,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 3,
+   "fault": "camera_offline",
+   "t_inject": 3043.68,
+   "state_before": "SUSPENDED",
+   "reacted": true,
+   "detect_s": 27.69,
+   "state": "ABORTED",
+   "first_out": 302,
+   "alarms": [
+    302
+   ],
+   "code_expected": [
+    302
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 18.05,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 3,
+   "fault": "robot_drop",
+   "t_inject": 3254.14,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 1.6,
+   "state": "ABORTED",
+   "first_out": 105,
+   "alarms": [
+    105
+   ],
+   "code_expected": [
+    105
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 12.6,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 3,
+   "integrity": {
+    "unload_records": 163,
+    "plc_total": 163,
+    "records_match_plc": true,
+    "serials_shipped_good_twice": [],
+    "good_with_uncovered_failed_op": [],
+    "reworked_and_shipped": 0
+   },
+   "total": 163,
+   "sim_s": 3422.3
+  },
+  {
+   "seed": 4,
+   "fault": "nutrunner_offline",
+   "t_inject": 189.84,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 5.42,
+   "state": "ABORTED",
+   "first_out": 405,
+   "alarms": [
+    405
+   ],
+   "code_expected": [
+    404,
+    405
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 14.8,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 4,
+   "fault": "dmc_noread",
+   "t_inject": 367.18,
+   "state_before": "EXECUTE",
+   "reacted": false,
+   "absorbed": true,
+   "detect_s": null,
+   "state": "EXECUTE",
+   "first_out": 0,
+   "alarms": [],
+   "code_expected": null,
+   "code_ok": null,
+   "recovered": true,
+   "reset_tries": 0,
+   "restart_to_next_part_s": null,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 4,
+   "fault": "air_low",
+   "t_inject": 529.6,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "ABORTED",
+   "first_out": 20,
+   "alarms": [
+    20
+   ],
+   "code_expected": [
+    20
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 3.98,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 4,
+   "fault": "mes_offline",
+   "t_inject": 691.46,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 2.01,
+   "state": "ABORTED",
+   "first_out": 22,
+   "alarms": [
+    22
+   ],
+   "code_expected": [
+    22
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 9.31,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 4,
+   "fault": "seal_feeder_empty",
+   "t_inject": 873.48,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 8.11,
+   "state": "SUSPENDED",
+   "first_out": 0,
+   "alarms": [],
+   "code_expected": null,
+   "code_ok": null,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 9.65,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 4,
+   "fault": "camera_offline",
+   "t_inject": 1060.17,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 17.24,
+   "state": "ABORTED",
+   "first_out": 302,
+   "alarms": [
+    302
+   ],
+   "code_expected": [
+    302
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 18.23,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 4,
+   "fault": "unload_z_stuck",
+   "t_inject": 1264.17,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 16.44,
+   "state": "ABORTED",
+   "first_out": 601,
+   "alarms": [
+    601
+   ],
+   "code_expected": [
+    601
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 3.63,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 4,
+   "fault": "vacuum_leak",
+   "t_inject": 1452.66,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 5.17,
+   "state": "ABORTED",
+   "first_out": 402,
+   "alarms": [
+    402
+   ],
+   "code_expected": [
+    402
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 33.53,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 4,
+   "fault": "door_opened",
+   "t_inject": 1648.85,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "ABORTED",
+   "first_out": 4,
+   "alarms": [
+    4
+   ],
+   "code_expected": [
+    4
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 19.28,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 4,
+   "fault": "estop_pressed",
+   "t_inject": 1827.73,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "ABORTED",
+   "first_out": 1,
+   "alarms": [
+    1
+   ],
+   "code_expected": [
+    1
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 10.26,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 4,
+   "fault": "cover_lift_stuck",
+   "t_inject": 2003.3,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 17.24,
+   "state": "ABORTED",
+   "first_out": 403,
+   "alarms": [
+    403
+   ],
+   "code_expected": [
+    403
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 21.24,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 4,
+   "fault": "hand_in_tray_opening",
+   "t_inject": 2208.96,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "ABORTED",
+   "first_out": 7,
+   "alarms": [
+    7
+   ],
+   "code_expected": [
+    7,
+    16
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 19.09,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 4,
+   "fault": "eol_offline",
+   "t_inject": 2397.45,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 26.25,
+   "state": "ABORTED",
+   "first_out": 503,
+   "alarms": [
+    503
+   ],
+   "code_expected": [
+    503,
+    504
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 22.82,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 4,
+   "fault": "downstream_stopped",
+   "t_inject": 2616.37,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 7.61,
+   "state": "SUSPENDED",
+   "first_out": 0,
+   "alarms": [],
+   "code_expected": null,
+   "code_ok": null,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 23.05,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 4,
+   "fault": "dial_pin_stuck",
+   "t_inject": 2802.6,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 18.07,
+   "state": "ABORTED",
+   "first_out": 201,
+   "alarms": [
+    201
+   ],
+   "code_expected": [
+    201
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 5.16,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 4,
+   "fault": "cover_mag_empty",
+   "t_inject": 2990.75,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 4.67,
+   "state": "EXECUTE",
+   "first_out": 0,
+   "alarms": [
+    401
+   ],
+   "code_expected": [
+    401
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 16.03,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 4,
+   "fault": "robot_drop",
+   "t_inject": 3177.55,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 8.02,
+   "state": "ABORTED",
+   "first_out": 105,
+   "alarms": [
+    105
+   ],
+   "code_expected": [
+    105
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 12.95,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 4,
+   "integrity": {
+    "unload_records": 158,
+    "plc_total": 158,
+    "records_match_plc": true,
+    "serials_shipped_good_twice": [],
+    "good_with_uncovered_failed_op": [],
+    "reworked_and_shipped": 0
+   },
+   "total": 158,
+   "sim_s": 3352.5
+  },
+  {
+   "seed": 5,
+   "fault": "estop_pressed",
+   "t_inject": 200.49,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "ABORTED",
+   "first_out": 1,
+   "alarms": [
+    1
+   ],
+   "code_expected": [
+    1
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 10.17,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 5,
+   "fault": "cover_lift_stuck",
+   "t_inject": 371.53,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 4.54,
+   "state": "ABORTED",
+   "first_out": 403,
+   "alarms": [
+    403
+   ],
+   "code_expected": [
+    403
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 17.9,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 5,
+   "fault": "camera_offline",
+   "t_inject": 549.82,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 3.12,
+   "state": "ABORTED",
+   "first_out": 302,
+   "alarms": [
+    302
+   ],
+   "code_expected": [
+    302
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 28.53,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 5,
+   "fault": "eol_offline",
+   "t_inject": 739.97,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 29.37,
+   "state": "ABORTED",
+   "first_out": 503,
+   "alarms": [
+    503
+   ],
+   "code_expected": [
+    503,
+    504
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 25.95,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 5,
+   "fault": "dial_pin_stuck",
+   "t_inject": 962.46,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 2.85,
+   "state": "ABORTED",
+   "first_out": 201,
+   "alarms": [
+    201
+   ],
+   "code_expected": [
+    201
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 5.16,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 5,
+   "fault": "cover_mag_empty",
+   "t_inject": 1131.83,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 14.4,
+   "state": "EXECUTE",
+   "first_out": 0,
+   "alarms": [
+    401
+   ],
+   "code_expected": [
+    401
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 20.24,
+   "parts_nok_caused": 1,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 5,
+   "fault": "nutrunner_offline",
+   "t_inject": 1323.76,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 10.98,
+   "state": "ABORTED",
+   "first_out": 405,
+   "alarms": [
+    405
+   ],
+   "code_expected": [
+    404,
+    405
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 14.79,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 5,
+   "fault": "unload_z_stuck",
+   "t_inject": 1519.15,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 16.68,
+   "state": "ABORTED",
+   "first_out": 601,
+   "alarms": [
+    601
+   ],
+   "code_expected": [
+    601
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 3.63,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 5,
+   "fault": "robot_drop",
+   "t_inject": 1700.48,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 2.13,
+   "state": "ABORTED",
+   "first_out": 105,
+   "alarms": [
+    105
+   ],
+   "code_expected": [
+    105
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 12.6,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 5,
+   "fault": "vacuum_leak",
+   "t_inject": 1882.93,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 25.33,
+   "state": "ABORTED",
+   "first_out": 402,
+   "alarms": [
+    402
+   ],
+   "code_expected": [
+    402
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 18.06,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 5,
+   "fault": "hand_in_tray_opening",
+   "t_inject": 2081.62,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "EXECUTE",
+   "first_out": 0,
+   "alarms": [
+    16
+   ],
+   "code_expected": [
+    7,
+    16
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 6.69,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 5,
+   "fault": "seal_feeder_empty",
+   "t_inject": 2253.45,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 7.55,
+   "state": "SUSPENDED",
+   "first_out": 0,
+   "alarms": [],
+   "code_expected": null,
+   "code_ok": null,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 9.63,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 5,
+   "fault": "mes_offline",
+   "t_inject": 2432.65,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 1.91,
+   "state": "ABORTED",
+   "first_out": 22,
+   "alarms": [
+    22,
+    23
+   ],
+   "code_expected": [
+    22
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 6.0,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 5,
+   "fault": "door_opened",
+   "t_inject": 2596.95,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "ABORTED",
+   "first_out": 4,
+   "alarms": [
+    4
+   ],
+   "code_expected": [
+    4
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 10.27,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 5,
+   "fault": "air_low",
+   "t_inject": 2778.74,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "ABORTED",
+   "first_out": 20,
+   "alarms": [
+    20
+   ],
+   "code_expected": [
+    20
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 13.06,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 5,
+   "fault": "downstream_stopped",
+   "t_inject": 2945.92,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 125.63,
+   "state": "SUSPENDED",
+   "first_out": 0,
+   "alarms": [],
+   "code_expected": null,
+   "code_ok": null,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 22.77,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 5,
+   "fault": "dmc_noread",
+   "t_inject": 3262.25,
+   "state_before": "EXECUTE",
+   "reacted": false,
+   "absorbed": true,
+   "detect_s": null,
+   "state": "EXECUTE",
+   "first_out": 0,
+   "alarms": [],
+   "code_expected": null,
+   "code_ok": null,
+   "recovered": true,
+   "reset_tries": 0,
+   "restart_to_next_part_s": null,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 5,
+   "integrity": {
+    "unload_records": 162,
+    "plc_total": 162,
+    "records_match_plc": true,
+    "serials_shipped_good_twice": [],
+    "good_with_uncovered_failed_op": [],
+    "reworked_and_shipped": 0
+   },
+   "total": 162,
+   "sim_s": 3421.8
+  },
+  {
+   "seed": 6,
+   "fault": "mes_offline",
+   "t_inject": 201.25,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 1.6,
+   "state": "ABORTED",
+   "first_out": 22,
+   "alarms": [
+    22
+   ],
+   "code_expected": [
+    22
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 6.38,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 6,
+   "fault": "dial_pin_stuck",
+   "t_inject": 372.95,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.84,
+   "state": "ABORTED",
+   "first_out": 201,
+   "alarms": [
+    201
+   ],
+   "code_expected": [
+    201
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 5.16,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 6,
+   "fault": "dmc_noread",
+   "t_inject": 534.66,
+   "state_before": "EXECUTE",
+   "reacted": false,
+   "absorbed": true,
+   "detect_s": null,
+   "state": "SUSPENDED",
+   "first_out": 0,
+   "alarms": [],
+   "code_expected": null,
+   "code_ok": null,
+   "recovered": true,
+   "reset_tries": 0,
+   "restart_to_next_part_s": null,
+   "parts_nok_caused": 0,
+   "state_after": "SUSPENDED"
+  },
+  {
+   "seed": 6,
+   "fault": "unload_z_stuck",
+   "t_inject": 717.06,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 2.12,
+   "state": "ABORTED",
+   "first_out": 601,
+   "alarms": [
+    601
+   ],
+   "code_expected": [
+    601
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 3.63,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 6,
+   "fault": "eol_offline",
+   "t_inject": 889.41,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 26.98,
+   "state": "ABORTED",
+   "first_out": 503,
+   "alarms": [
+    503
+   ],
+   "code_expected": [
+    503,
+    504
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 23.56,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 6,
+   "fault": "downstream_stopped",
+   "t_inject": 1107.08,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 148.29,
+   "state": "SUSPENDED",
+   "first_out": 0,
+   "alarms": [
+    606
+   ],
+   "code_expected": null,
+   "code_ok": null,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 0.51,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 6,
+   "fault": "seal_feeder_empty",
+   "t_inject": 1421.82,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 6.57,
+   "state": "SUSPENDED",
+   "first_out": 0,
+   "alarms": [],
+   "code_expected": null,
+   "code_ok": null,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 9.8,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 6,
+   "fault": "nutrunner_offline",
+   "t_inject": 1603.18,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 12.19,
+   "state": "ABORTED",
+   "first_out": 405,
+   "alarms": [
+    405
+   ],
+   "code_expected": [
+    404,
+    405
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 14.79,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 6,
+   "fault": "robot_drop",
+   "t_inject": 1785.76,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.53,
+   "state": "ABORTED",
+   "first_out": 105,
+   "alarms": [
+    105
+   ],
+   "code_expected": [
+    105
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 8.77,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 6,
+   "fault": "cover_mag_empty",
+   "t_inject": 1956.71,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 2.67,
+   "state": "EXECUTE",
+   "first_out": 0,
+   "alarms": [
+    401
+   ],
+   "code_expected": [
+    401
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 16.38,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 6,
+   "fault": "hand_in_tray_opening",
+   "t_inject": 2147.59,
+   "state_before": "EXECUTE",
+   "reacted": false,
+   "detect_s": null,
+   "state": "EXECUTE",
+   "first_out": 0,
+   "alarms": [
+    16
+   ],
+   "code_expected": [
+    7,
+    16
+   ],
+   "code_ok": null,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 23.91,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 6,
+   "fault": "estop_pressed",
+   "t_inject": 2452.03,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "ABORTED",
+   "first_out": 1,
+   "alarms": [
+    1
+   ],
+   "code_expected": [
+    1
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 18.91,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 6,
+   "fault": "vacuum_leak",
+   "t_inject": 2632.34,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 6.13,
+   "state": "ABORTED",
+   "first_out": 402,
+   "alarms": [
+    402
+   ],
+   "code_expected": [
+    402
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 21.47,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 6,
+   "fault": "camera_offline",
+   "t_inject": 2818.46,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 5.46,
+   "state": "ABORTED",
+   "first_out": 302,
+   "alarms": [
+    302
+   ],
+   "code_expected": [
+    302
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 20.83,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 6,
+   "fault": "air_low",
+   "t_inject": 3011.35,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "ABORTED",
+   "first_out": 20,
+   "alarms": [
+    20
+   ],
+   "code_expected": [
+    20
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 13.43,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 6,
+   "fault": "door_opened",
+   "t_inject": 3192.4,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 0.01,
+   "state": "ABORTED",
+   "first_out": 4,
+   "alarms": [
+    4
+   ],
+   "code_expected": [
+    4
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 18.9,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 6,
+   "fault": "cover_lift_stuck",
+   "t_inject": 3377.93,
+   "state_before": "EXECUTE",
+   "reacted": true,
+   "detect_s": 15.62,
+   "state": "ABORTED",
+   "first_out": 403,
+   "alarms": [
+    403
+   ],
+   "code_expected": [
+    403
+   ],
+   "code_ok": true,
+   "recovered": true,
+   "reset_tries": 1,
+   "restart_to_next_part_s": 29.73,
+   "parts_nok_caused": 0,
+   "state_after": "EXECUTE"
+  },
+  {
+   "seed": 6,
+   "integrity": {
+    "unload_records": 169,
+    "plc_total": 169,
+    "records_match_plc": true,
+    "serials_shipped_good_twice": [],
+    "good_with_uncovered_failed_op": [],
+    "reworked_and_shipped": 0
+   },
+   "total": 169,
+   "sim_s": 3577.3
+  }
+ ]
+}
