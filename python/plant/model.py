@@ -438,6 +438,14 @@ class Plant:
             else:
                 self.dial_target = round(self.dial_angle / 60.0) * 60.0 + 60.0
                 self._dial_start = self.dial_angle
+        if not self.dial_in_pos and self.dial_angle == self.dial_target and o.get("Dial_Index") and self.power:
+            # a move cut off by a stop: the drive finishes it to the next detent when commanded again
+            self.dial_target = (int(self.dial_angle // 60.0) + 1) * 60.0
+            self._dial_start = self.dial_angle
+        if self.dial_angle != self.dial_target and self.power and not o.get("Dial_Index"):
+            # the index drive moves only while the PLC commands it: power coming back
+            # after a stop does not finish an interrupted move by itself
+            self.dial_target = self.dial_angle
         if self.dial_angle != self.dial_target and self.power:
             if not self.pin.ext and self.pin.pos < 0.5 and not self.dial_in_pos:
                 self.dial_fault = True

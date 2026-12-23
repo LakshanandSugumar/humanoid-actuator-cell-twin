@@ -2,7 +2,7 @@
 
 Every line of a typical site acceptance sheet maps to an automated test that
 runs the real ST program against the plant model. `cd python && pytest`
-runs all 52 tests in about 5 minutes on one core.
+runs all 57 tests in about 6 minutes on one core.
 
 | # | Check | Test |
 | --- | --- | --- |
@@ -46,3 +46,7 @@ runs all 52 tests in about 5 minutes on one core.
 | 33 | OPC UA read / write round trip, write protection | `test_opcua.py::test_opcua_read_write_roundtrip` |
 | **Runtime** | | |
 | 34 | ST compiler: timers, integer maths, CASE, FBs, errors | `test_stplc.py` |
+| **Fault recovery** (found by the campaign in [06](06_fault_recovery.md)) | |
+| 35 | E-stop while the dial is between detents (3 positions): tracking kept | `test_safety.py::test_estop_during_dial_index_keeps_tracking` |
+| 36 | Robot loses the last housing of a tray: tray exchange still happens | `test_cell.py::test_robot_drops_the_last_housing_of_a_tray` |
+| 37 | EOL tester drops out in mid-test: one reset is enough | `test_cell.py::test_eol_tester_dropout_during_a_test_needs_one_reset` |

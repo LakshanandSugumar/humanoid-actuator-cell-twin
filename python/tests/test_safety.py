@@ -157,3 +157,27 @@ def test_air_loss_aborts(warm):
     c.plant.inject("air_low")
     c.run(0.3)
     assert c.state == "ABORTED" and c.tag("ActiveFaultCode") == 20
+
+
+@pytest.mark.parametrize("where", ["just_left", "mid_move", "arriving"])
+def test_estop_during_dial_index_keeps_tracking(warm, where):
+    """E-stop with the dial between detents: the move must not finish behind the
+    PLC's back when power returns, and after restart the PLC completes and counts
+    the index, so the nest data still matches the parts (no fault 205/206)."""
+    c = warm
+    lo, hi = {"just_left": (0.5, 10), "mid_move": (20, 40), "arriving": (45, 59)}[where]
+    assert c.run(40, until=lambda: c.plant.outputs.get("Dial_Index")
+                 and lo < c.plant.dial_angle % 60 < hi)
+    angle = c.plant.dial_angle
+    c.plant.estop1 = True
+    c.run(1)
+    c.plant.estop1 = False
+    c.press("reset")
+    c.run(2)
+    assert c.plant.dial_angle == pytest.approx(angle, abs=2.0)   # no move while ABORTED
+    c.hmi("HMI_Cmd_Reset")
+    c.run(0.5)
+    c.start()
+    c.run(60)
+    assert c.state == "EXECUTE" and c.alarms() == []
+    assert c.tag("DialIdx") == c.plant.dial_index_count()

@@ -3,7 +3,7 @@
 Virtual commissioning of a generic cell that assembles and tests rotary joint
 actuators for a humanoid robot. The PLC program (IEC 61131-3 Structured Text)
 runs in lockstep with a plant simulation, publishes its tags over OPC UA, and
-is operated from a web HMI. Faults are injected from a test bench panel; 52
+is operated from a web HMI. Faults are injected from a test bench panel; 57
 automated commissioning tests check the safety functions, sequences, process
 checks and traceability before any hardware exists.
 
@@ -55,7 +55,8 @@ that the robot actually slows down and stops.
 | --- | --- |
 | Cycle time | 18.9–19.1 s average (18 s ideal, robot-bound), ~190 parts/h |
 | OEE / FPY (40 min run with injected defects) | ~0.79 / ~0.90 |
-| Bugs caught in simulation | 9 (stall after 40 parts, vision escapes, code collisions, double reset, ...) |
+| Bugs caught in simulation | 12 (stall after 40 parts, vision escapes, code collisions, double reset, E-stop in mid-index, ...) |
+| Fault recovery: 17 faults x 6 runs injected at random points of the cycle | 102 of 102 recovered on the first attempt with the standard procedure, part data intact; 3 PLC bugs found and fixed ([06](docs/06_fault_recovery.md)) |
 | Estimated line time saved | ~45 h of on-site debugging vs ~1.5 h of test runs |
 
 Details and assumptions: [docs/05_results.md](docs/05_results.md).
@@ -69,7 +70,8 @@ cd python
 pip install -r requirements.txt
 python -m cell.runner --fresh-db --warmup 120   # PLC + plant + MES + OPC UA on opc.tcp://127.0.0.1:4840/cell/
 python -m hmi.server                            # HMI on http://127.0.0.1:8080
-pytest                                          # 52 commissioning tests, ~5 min
+pytest                                          # 57 commissioning tests, ~6 min
+python -m tools.recovery_campaign --seeds 1 2 3 4 5 6 --jobs 3   # fault-recovery campaign, ~15 min
 ```
 
 Re-generate the I/O code after editing `python/plant/io_map.py`:
@@ -83,7 +85,8 @@ Re-generate the I/O code after editing `python/plant/io_map.py`:
 3. [Safety concept](docs/03_safety.md): hazards, safety functions, separation distance
 4. [Commissioning sheet](docs/04_commissioning.md): each check mapped to a test
 5. [Results](docs/05_results.md): KPIs, bugs caught, time saved
-6. [I/O list](docs/io_list.csv)
+6. [Fault recovery and MTTR](docs/06_fault_recovery.md): every injectable fault, detection, restart, traceability
+7. [I/O list](docs/io_list.csv)
 
 ## Related
 
